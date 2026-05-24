@@ -3,430 +3,203 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MARUTTO構想 経営ダッシュボード</title>
+<title>MARUTTO構想 経営ダッシュボード v2</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 :root {
-  --navy: #0D2240;
-  --navy-m: #1A3A5C;
-  --navy-l: #243D5E;
-  --blue: #1E5FA8;
-  --accent: #F5821E;
-  --accent-l: #FEE5CC;
-  --teal: #0D9488;
-  --teal-l: #E1F5EE;
-  --purple: #534AB7;
-  --purple-l: #EEEDFE;
-  --amber: #BA7517;
-  --amber-l: #FAEEDA;
-  --coral: #993C1D;
-  --coral-l: #FAECE7;
-  --green: #166534;
-  --green-l: #DCFCE7;
-  --gray: #6B7280;
-  --gray-l: #F4F6FA;
-  --gray-m: #E5E7EB;
-  --white: #FFFFFF;
-  --text: #0D2240;
-  --text-s: #4B5563;
+  --navy:#0D2240;--navy-m:#1A3A5C;--blue:#1E5FA8;--accent:#F5821E;--accent-l:#FEE5CC;
+  --teal:#0D9488;--teal-l:#CCFBF1;--purple:#534AB7;--purple-l:#EDE9FE;
+  --amber:#B45309;--amber-l:#FEF3C7;--coral:#9F3412;--coral-l:#FEE2E2;
+  --green:#166534;--green-l:#DCFCE7;--indigo:#3730A3;--indigo-l:#E0E7FF;
+  --gray:#6B7280;--gray-l:#F4F6FA;--gray-m:#E5E7EB;--white:#FFFFFF;
+  --text:#0D2240;--text-s:#4B5563;
 }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: 'Noto Sans JP', sans-serif;
-  background: var(--gray-l);
-  color: var(--text);
-  min-height: 100vh;
-}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--gray-l);color:var(--text);min-height:100vh}
 
-/* ── HEADER ── */
-.header {
-  background: var(--navy);
-  padding: 0 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 60px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  border-bottom: 3px solid var(--accent);
-}
-.header-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.header-logo {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 22px;
-  color: var(--white);
-  letter-spacing: 2px;
-}
-.header-badge {
-  background: var(--accent);
-  color: var(--white);
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 3px;
-  letter-spacing: 1px;
-}
-.header-meta {
-  font-size: 11px;
-  color: rgba(255,255,255,0.5);
-  letter-spacing: 0.5px;
-}
+/* HEADER */
+.header{background:var(--navy);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:200;border-bottom:3px solid var(--accent)}
+.hbrand{display:flex;align-items:center;gap:10px}
+.hlogo{font-family:'Bebas Neue',sans-serif;font-size:21px;color:#fff;letter-spacing:2px}
+.hbadge{background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:3px}
+.hmeta{font-size:11px;color:rgba(255,255,255,.45)}
 
-/* ── TABS ── */
-.tab-bar {
-  background: var(--navy-m);
-  display: flex;
-  align-items: center;
-  padding: 0 32px;
-  gap: 4px;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-.tab-btn {
-  background: none;
-  border: none;
-  color: rgba(255,255,255,0.5);
-  font-family: 'Noto Sans JP', sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  padding: 14px 18px 12px;
-  cursor: pointer;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -1px;
-  transition: all 0.2s;
-  white-space: nowrap;
-  letter-spacing: 0.3px;
-}
-.tab-btn:hover { color: rgba(255,255,255,0.8); }
-.tab-btn.active {
-  color: var(--white);
-  border-bottom-color: var(--accent);
-}
-.tab-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px; height: 18px;
-  background: rgba(255,255,255,0.12);
-  border-radius: 50%;
-  font-size: 10px;
-  margin-right: 6px;
-}
-.tab-btn.active .tab-num { background: var(--accent); }
+/* TABS */
+.tab-bar{background:var(--navy-m);display:flex;padding:0 28px;gap:2px;border-bottom:1px solid rgba(255,255,255,.08);overflow-x:auto}
+.tab-btn{background:none;border:none;color:rgba(255,255,255,.5);font-family:'Noto Sans JP',sans-serif;font-size:12px;font-weight:500;padding:13px 16px 11px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;transition:all .2s;white-space:nowrap}
+.tab-btn:hover{color:rgba(255,255,255,.8)}
+.tab-btn.active{color:#fff;border-bottom-color:var(--accent)}
+.tnum{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;background:rgba(255,255,255,.12);border-radius:50%;font-size:9px;margin-right:5px}
+.tab-btn.active .tnum{background:var(--accent)}
 
-/* ── PANELS ── */
-.panel { display: none; padding: 28px 32px 48px; max-width: 1400px; margin: 0 auto; }
-.panel.active { display: block; }
+/* PANELS */
+.panel{display:none;padding:24px 28px 56px;max-width:1380px;margin:0 auto}
+.panel.active{display:block}
 
-/* ── SECTION TITLE ── */
-.section-title {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: var(--gray);
-  text-transform: uppercase;
-  margin-bottom: 16px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--gray-m);
-}
+/* SECTION TITLE */
+.stitle{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:14px;padding-bottom:7px;border-bottom:1px solid var(--gray-m)}
 
-/* ── KPI GRID ── */
-.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
-.kpi-card {
-  background: var(--white);
-  border-radius: 10px;
-  padding: 18px 20px;
-  border: 1px solid var(--gray-m);
-}
-.kpi-label { font-size: 11px; color: var(--gray); margin-bottom: 6px; }
-.kpi-value { font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1; }
-.kpi-value span { font-size: 13px; font-weight: 400; }
-.kpi-sub { font-size: 10px; color: var(--gray); margin-top: 4px; }
-.kpi-accent { border-top: 3px solid var(--accent); }
-.kpi-teal   { border-top: 3px solid var(--teal); }
-.kpi-blue   { border-top: 3px solid var(--blue); }
-.kpi-purple { border-top: 3px solid var(--purple); }
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.kpi-card{background:#fff;border-radius:10px;padding:16px 18px;border:1px solid var(--gray-m)}
+.kpi-label{font-size:11px;color:var(--gray);margin-bottom:5px}
+.kpi-val{font-size:24px;font-weight:700;color:var(--navy);line-height:1}
+.kpi-val span{font-size:12px;font-weight:400}
+.kpi-sub{font-size:10px;color:var(--gray);margin-top:3px}
+.kpi-a{border-top:3px solid var(--accent)}
+.kpi-b{border-top:3px solid var(--blue)}
+.kpi-t{border-top:3px solid var(--teal)}
+.kpi-p{border-top:3px solid var(--purple)}
 
-/* ── 3-COLUMN CARDS ── */
-.card-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
-.card {
-  background: var(--white);
-  border-radius: 10px;
-  padding: 20px;
-  border: 1px solid var(--gray-m);
-}
-.card-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--gray-m);
-}
-.card-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-.card-title { font-size: 13px; font-weight: 700; color: var(--navy); }
-.card-body li {
-  font-size: 11.5px;
-  color: var(--text-s);
-  padding: 4px 0 4px 14px;
-  position: relative;
-  border-bottom: 1px solid var(--gray-l);
-  line-height: 1.5;
-}
-.card-body li:last-child { border-bottom: none; }
-.card-body li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 10px;
-  width: 6px;
-  height: 1px;
-  background: var(--gray);
-}
+/* DATA LAYER VISUAL */
+.data-layer{background:#fff;border-radius:12px;border:1px solid var(--gray-m);padding:22px;margin-bottom:20px}
+.dl-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.dl-badge{background:var(--indigo-l);color:var(--indigo);font-size:10px;font-weight:700;padding:2px 8px;border-radius:3px}
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dl-col{border-radius:8px;overflow:hidden}
+.dl-head{padding:10px 14px;font-size:11px;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px}
+.dl-body{padding:10px 14px;background:var(--gray-l)}
+.dl-item{font-size:10.5px;color:var(--text-s);padding:4px 0;border-bottom:1px solid var(--gray-m);display:flex;gap:6px;align-items:flex-start;line-height:1.45}
+.dl-item:last-child{border-bottom:none}
+.dl-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.dl-flow{display:flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap}
+.dl-step{background:var(--navy);color:#fff;font-size:10px;font-weight:700;padding:5px 10px;border-radius:4px;white-space:nowrap}
+.dl-arrow{color:var(--gray);font-size:14px}
+.dl-note{font-size:10px;color:var(--gray);margin-top:8px;line-height:1.6;border-top:1px solid var(--gray-m);padding-top:8px}
 
-/* ── TIMELINE ── */
-.timeline { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 24px; }
-.tl-card {
-  background: var(--white);
-  border-radius: 10px;
-  border: 1px solid var(--gray-m);
-  overflow: hidden;
-}
-.tl-head {
-  padding: 12px 16px 10px;
-  color: var(--white);
-}
-.tl-phase { font-size: 10px; font-weight: 700; letter-spacing: 1px; opacity: 0.85; }
-.tl-period { font-size: 18px; font-weight: 700; margin: 2px 0; }
-.tl-theme { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.7); }
-.tl-body { padding: 12px 16px; }
-.tl-item {
-  font-size: 11px;
-  color: var(--text-s);
-  padding: 4px 0;
-  border-bottom: 1px solid var(--gray-l);
-  display: flex;
-  gap: 6px;
-  align-items: flex-start;
-  line-height: 1.4;
-}
-.tl-item:last-child { border-bottom: none; }
-.tl-check { color: var(--teal); font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+/* 3COL CARDS */
+.card-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.card{background:#fff;border-radius:10px;padding:18px;border:1px solid var(--gray-m)}
+.card-header{display:flex;align-items:center;gap:7px;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--gray-m)}
+.cdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.ctitle{font-size:13px;font-weight:700;color:var(--navy)}
+.card-body li{font-size:11px;color:var(--text-s);padding:3px 0 3px 12px;position:relative;border-bottom:1px solid var(--gray-l);line-height:1.5}
+.card-body li:last-child{border-bottom:none}
+.card-body li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:1px;background:var(--gray)}
 
-/* ── WIN CARDS ── */
-.win-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
-.win-card {
-  background: var(--navy);
-  border-radius: 10px;
-  padding: 18px;
-  color: var(--white);
-}
-.win-label { font-size: 10px; color: var(--accent); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
-.win-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-.win-body { font-size: 11px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+/* TIMELINE */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.tl-card{background:#fff;border-radius:10px;border:1px solid var(--gray-m);overflow:hidden}
+.tl-head{padding:11px 14px 9px;color:#fff}
+.tl-phase{font-size:9px;font-weight:700;letter-spacing:1px;opacity:.8}
+.tl-period{font-size:17px;font-weight:700;margin:2px 0}
+.tl-theme{font-size:10px;color:rgba(255,255,255,.7)}
+.tl-body{padding:10px 14px}
+.tl-item{font-size:10.5px;color:var(--text-s);padding:3px 0;border-bottom:1px solid var(--gray-l);display:flex;gap:5px;align-items:flex-start;line-height:1.4}
+.tl-item:last-child{border-bottom:none}
+.tck{color:var(--teal);font-size:10px;flex-shrink:0;margin-top:1px}
 
-/* ── SUMMARY TEXT (経営層向け) ── */
-.exec-header {
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-m) 100%);
-  border-radius: 12px;
-  padding: 28px 32px;
-  color: var(--white);
-  margin-bottom: 24px;
-  position: relative;
-  overflow: hidden;
-}
-.exec-header::before {
-  content: '';
-  position: absolute;
-  right: 0; top: 0;
-  width: 200px; height: 100%;
-  background: repeating-linear-gradient(
-    45deg,
-    transparent,
-    transparent 8px,
-    rgba(255,255,255,0.02) 8px,
-    rgba(255,255,255,0.02) 16px
-  );
-}
-.exec-eyebrow { font-size: 10px; letter-spacing: 3px; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
-.exec-headline { font-size: 20px; font-weight: 700; line-height: 1.4; margin-bottom: 14px; }
-.exec-lead { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.8; max-width: 720px; }
+/* WIN CARDS */
+.win-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.win-card{background:var(--navy);border-radius:10px;padding:16px;color:#fff}
+.wlabel{font-size:9px;color:var(--accent);font-weight:700;letter-spacing:1px;margin-bottom:6px}
+.wtitle{font-size:13px;font-weight:700;margin-bottom:7px}
+.wbody{font-size:10.5px;color:rgba(255,255,255,.6);line-height:1.6}
 
-.exec-section { margin-bottom: 24px; }
-.exec-section-title {
-  font-size: 13px; font-weight: 700;
-  color: var(--navy);
-  padding: 10px 14px;
-  background: var(--navy);
-  color: var(--white);
-  border-radius: 6px;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.exec-box {
-  background: var(--white);
-  border-radius: 10px;
-  border: 1px solid var(--gray-m);
-  padding: 20px 24px;
-}
-.exec-box p {
-  font-size: 12.5px;
-  color: var(--text-s);
-  line-height: 1.9;
-  margin-bottom: 12px;
-}
-.exec-box p:last-child { margin-bottom: 0; }
-.exec-box strong { color: var(--navy); font-weight: 700; }
-.exec-highlight {
-  background: var(--accent-l);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 6px 6px 0;
-  padding: 12px 16px;
-  font-size: 12px;
-  color: var(--navy);
-  line-height: 1.7;
-  margin: 12px 0;
-}
-.exec-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.exec-metric {
-  background: var(--gray-l);
-  border-radius: 8px;
-  padding: 16px;
-  text-align: center;
-}
-.exec-metric-value { font-size: 28px; font-weight: 700; color: var(--navy); }
-.exec-metric-value span { font-size: 13px; font-weight: 400; }
-.exec-metric-label { font-size: 11px; color: var(--gray); margin-top: 4px; }
+/* EXEC */
+.exec-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-m) 100%);border-radius:12px;padding:26px 30px;color:#fff;margin-bottom:20px;position:relative;overflow:hidden}
+.exec-hero::before{content:'';position:absolute;right:0;top:0;width:180px;height:100%;background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(255,255,255,.02) 8px,rgba(255,255,255,.02) 16px)}
+.exec-ey{font-size:9px;letter-spacing:3px;color:var(--accent);font-weight:700;margin-bottom:8px}
+.exec-h{font-size:18px;font-weight:700;line-height:1.4;margin-bottom:12px}
+.exec-lead{font-size:12.5px;color:rgba(255,255,255,.72);line-height:1.8;max-width:700px}
+.exec-sec{margin-bottom:20px}
+.exec-stitle{font-size:12px;font-weight:700;color:#fff;padding:9px 14px;background:var(--navy);border-radius:6px;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.exec-box{background:#fff;border-radius:10px;border:1px solid var(--gray-m);padding:18px 22px}
+.exec-box p{font-size:12px;color:var(--text-s);line-height:1.9;margin-bottom:10px}
+.exec-box p:last-child{margin-bottom:0}
+.exec-box strong{color:var(--navy);font-weight:700}
+.exec-hl{background:var(--accent-l);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:10px 14px;font-size:11.5px;color:var(--navy);line-height:1.7;margin:10px 0}
+.exec-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.exec-metric{background:var(--gray-l);border-radius:8px;padding:14px;text-align:center}
+.exec-mv{font-size:26px;font-weight:700;color:var(--navy)}
+.exec-mv span{font-size:12px;font-weight:400}
+.exec-ml{font-size:10px;color:var(--gray);margin-top:3px}
 
-/* ── WBS TABLE ── */
-.wbs-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  color: var(--text-s);
-}
-.legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+/* DATA INSIGHT BOX */
+.data-insight{background:linear-gradient(135deg,var(--indigo-l),var(--teal-l));border:1px solid #C7D2FE;border-radius:10px;padding:18px 22px;margin-bottom:20px}
+.di-title{font-size:13px;font-weight:700;color:var(--indigo);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.di-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.di-col h4{font-size:11px;font-weight:700;color:var(--navy);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid #C7D2FE}
+.di-col li{font-size:11px;color:var(--text-s);padding:3px 0 3px 12px;position:relative;line-height:1.5}
+.di-col li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--indigo)}
+.di-note{margin-top:12px;font-size:11px;color:var(--indigo);background:rgba(55,48,163,.06);border-radius:6px;padding:8px 12px;line-height:1.7}
 
-.wbs-section { margin-bottom: 20px; }
-.wbs-cat-header {
-  display: grid;
-  grid-template-columns: 60px 140px 1fr 80px 70px 100px;
-  gap: 0;
-  padding: 8px 12px;
-  border-radius: 6px 6px 0 0;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--white);
-  letter-spacing: 0.5px;
-}
-.wbs-row {
-  display: grid;
-  grid-template-columns: 60px 140px 1fr 80px 70px 100px;
-  gap: 0;
-  padding: 9px 12px;
-  background: var(--white);
-  border-bottom: 1px solid var(--gray-m);
-  font-size: 11px;
-  align-items: start;
-}
-.wbs-row:last-child { border-radius: 0 0 6px 6px; border-bottom: none; }
-.wbs-row:hover { background: var(--gray-l); }
-.wbs-id { font-weight: 700; color: var(--blue); font-size: 10px; }
-.wbs-mid { color: var(--gray); font-size: 10px; }
-.wbs-task { color: var(--navy); font-weight: 500; line-height: 1.4; }
-.wbs-bg { color: var(--text-s); font-size: 10px; line-height: 1.5; padding-right: 8px; }
-.prio-badge {
-  display: inline-block;
-  font-size: 9px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 3px;
-  white-space: nowrap;
-}
-.days-badge { color: var(--gray); font-size: 10px; }
-.dep-tag { font-size: 9px; color: var(--amber); background: var(--amber-l); padding: 1px 5px; border-radius: 2px; }
+/* WBS */
+.wbs-legend{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-s)}
+.leg-dot{width:9px;height:9px;border-radius:2px}
+.wbs-sec{margin-bottom:18px}
+.wbs-cat-hd{display:grid;grid-template-columns:58px 130px 1fr 80px 70px 70px;gap:0;padding:7px 11px;border-radius:6px 6px 0 0;font-size:10px;font-weight:700;color:#fff}
+.wbs-row{display:grid;grid-template-columns:58px 130px 1fr 80px 70px 70px;gap:0;padding:8px 11px;background:#fff;border-bottom:1px solid var(--gray-m);font-size:10.5px;align-items:start}
+.wbs-row:last-child{border-radius:0 0 6px 6px;border-bottom:none}
+.wbs-row:hover{background:var(--gray-l)}
+.wid{font-weight:700;color:var(--blue);font-size:9.5px}
+.wmid{color:var(--gray);font-size:9.5px}
+.wtask{color:var(--navy);font-weight:500;line-height:1.4}
+.wbg{color:var(--text-s);font-size:9.5px;line-height:1.5;padding-right:6px}
+.pb{display:inline-block;font-size:8.5px;font-weight:700;padding:2px 6px;border-radius:3px;white-space:nowrap}
+.dep-tag{font-size:8px;color:var(--amber);background:var(--amber-l);padding:1px 4px;border-radius:2px}
+/* 1stParty関連タスクのハイライト */
+.wbs-row.highlight-1st{border-left:3px solid var(--indigo) !important}
 
-/* ── MINDMAP SVG ── */
-.mindmap-wrap {
-  background: var(--white);
-  border-radius: 12px;
-  border: 1px solid var(--gray-m);
-  padding: 20px;
-  overflow-x: auto;
-  margin-bottom: 24px;
-}
-.mindmap-wrap svg { display: block; margin: 0 auto; }
+/* MINDMAP */
+.mm-wrap{background:#fff;border-radius:12px;border:1px solid var(--gray-m);padding:18px;overflow-x:auto;margin-bottom:20px}
+.mm-wrap svg{display:block;margin:0 auto}
 
-/* ── PRIORITY TIMELINE ── */
-.prio-timeline { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
-.prio-row {
-  background: var(--white);
-  border-radius: 8px;
-  border: 1px solid var(--gray-m);
-  padding: 12px 16px;
-  display: grid;
-  grid-template-columns: 60px 180px 1fr 70px;
-  gap: 12px;
-  align-items: center;
-  font-size: 11px;
-}
-.prio-row:hover { border-color: var(--blue); }
+/* FEEDBACK */
+.fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.fb-card{background:#fff;border-radius:10px;border:1px solid var(--gray-m);padding:16px}
+.fb-theme{font-size:11px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.fb-result{display:inline-block;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:3px;background:var(--teal-l);color:var(--teal);margin-bottom:9px}
+.fb-body{font-size:11px;color:var(--text-s);line-height:1.7}
+.fb-action{margin-top:9px;padding:7px 10px;background:var(--gray-l);border-radius:5px;font-size:10px;color:var(--gray);line-height:1.5}
+.fb-card.data-focus{border-left:3px solid var(--indigo)}
+.fb-card.data-focus .fb-result{background:var(--indigo-l);color:var(--indigo)}
 
-/* ── ADAFFI CARD ── */
-.feedback-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
-.fb-card {
-  background: var(--white);
-  border-radius: 10px;
-  border: 1px solid var(--gray-m);
-  padding: 18px;
-}
-.fb-theme { font-size: 11px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-.fb-result {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 3px;
-  background: var(--teal-l);
-  color: var(--teal);
-  margin-bottom: 10px;
-}
-.fb-body { font-size: 11px; color: var(--text-s); line-height: 1.7; }
-.fb-action {
-  margin-top: 10px;
-  padding: 8px 10px;
-  background: var(--gray-l);
-  border-radius: 5px;
-  font-size: 10px;
-  color: var(--gray);
-  line-height: 1.5;
-}
+/* ── COMMENT SYSTEM ── */
+.comment-panel{background:#fff;border-radius:12px;border:1px solid var(--gray-m);padding:0;margin-top:32px;overflow:hidden}
+.comment-panel-header{background:var(--navy-m);padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.comment-panel-title{font-size:13px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.comment-count-badge{background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:1px 7px;border-radius:10px;min-width:20px;text-align:center}
+.comment-github-hint{font-size:10px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:5px}
+.comment-body{padding:20px}
+.comment-form{margin-bottom:20px}
+.comment-name-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.comment-input{width:100%;border:1px solid var(--gray-m);border-radius:6px;padding:8px 12px;font-family:'Noto Sans JP',sans-serif;font-size:11.5px;color:var(--navy);outline:none;transition:border .2s}
+.comment-input:focus{border-color:var(--blue)}
+.comment-textarea{width:100%;border:1px solid var(--gray-m);border-radius:6px;padding:10px 12px;font-family:'Noto Sans JP',sans-serif;font-size:11.5px;color:var(--navy);outline:none;resize:vertical;min-height:80px;transition:border .2s;margin-bottom:10px}
+.comment-textarea:focus{border-color:var(--blue)}
+.comment-row2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.comment-tab-label{font-size:10px;color:var(--gray)}
+select.comment-input{cursor:pointer}
+.comment-submit{background:var(--blue);color:#fff;border:none;border-radius:6px;padding:8px 20px;font-family:'Noto Sans JP',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;transition:background .2s;white-space:nowrap}
+.comment-submit:hover{background:var(--navy)}
+.comment-list{display:flex;flex-direction:column;gap:10px}
+.comment-item{border:1px solid var(--gray-m);border-radius:8px;padding:12px 14px;position:relative}
+.comment-item-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.comment-avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.comment-author{font-size:11px;font-weight:700;color:var(--navy)}
+.comment-meta{font-size:9.5px;color:var(--gray)}
+.comment-tab-tag{font-size:9px;padding:1px 6px;border-radius:3px;background:var(--gray-l);color:var(--gray);margin-left:4px}
+.comment-text{font-size:11.5px;color:var(--text-s);line-height:1.7}
+.comment-delete{position:absolute;top:10px;right:10px;background:none;border:none;color:var(--gray-m);font-size:14px;cursor:pointer;padding:2px 5px;border-radius:3px;transition:all .15s}
+.comment-delete:hover{background:var(--coral-l);color:var(--coral)}
+.comment-empty{text-align:center;padding:24px 0;color:var(--gray);font-size:11.5px}
+.comment-notice{background:var(--indigo-l);border-radius:8px;padding:10px 14px;font-size:10.5px;color:var(--indigo);margin-bottom:14px;line-height:1.6}
+.comment-notice a{color:var(--indigo);font-weight:700}
 
-/* ── RESPONSIVE ── */
-@media (max-width: 900px) {
-  .kpi-grid { grid-template-columns: repeat(2,1fr); }
-  .card-grid3, .timeline, .win-grid { grid-template-columns: 1fr; }
-  .exec-2col { grid-template-columns: 1fr; }
-  .feedback-grid { grid-template-columns: 1fr; }
-  .wbs-cat-header, .wbs-row { grid-template-columns: 50px 100px 1fr 70px; }
-  .wbs-cat-header > :nth-child(5),
-  .wbs-cat-header > :nth-child(6),
-  .wbs-row > :nth-child(5),
-  .wbs-row > :nth-child(6) { display: none; }
+/* RESPONSIVE */
+@media(max-width:900px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .card-grid3,.timeline,.win-grid{grid-template-columns:1fr}
+  .exec-2col,.di-grid{grid-template-columns:1fr}
+  .fb-grid{grid-template-columns:1fr}
+  .dl-grid{grid-template-columns:1fr}
+  .wbs-cat-hd,.wbs-row{grid-template-columns:50px 100px 1fr 70px}
+  .wbs-cat-hd>:nth-child(5),.wbs-cat-hd>:nth-child(6),
+  .wbs-row>:nth-child(5),.wbs-row>:nth-child(6){display:none}
+  .comment-name-row{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -434,95 +207,60 @@ body {
 
 <!-- HEADER -->
 <header class="header">
-  <div class="header-brand">
-    <div class="header-logo">MARUTTO</div>
-    <div class="header-badge">経営ダッシュボード</div>
+  <div class="hbrand">
+    <div class="hlogo">MARUTTO</div>
+    <div class="hbadge">経営ダッシュボード v2</div>
   </div>
-  <div class="header-meta">長田広告 × Leadplus ｜ HP制作入口型・新規事業モデル ｜ 2026.05</div>
+  <div class="hmeta">長田広告 × Leadplus ｜ HP制作入口型・新規事業モデル ｜ 2026.05</div>
 </header>
 
 <!-- TABS -->
 <nav class="tab-bar">
-  <button class="tab-btn active" onclick="switchTab('overview',this)">
-    <span class="tab-num">1</span>戦略サマリー
-  </button>
-  <button class="tab-btn" onclick="switchTab('exec',this)">
-    <span class="tab-num">2</span>経営層向けテキスト要約
-  </button>
-  <button class="tab-btn" onclick="switchTab('wbs',this)">
-    <span class="tab-num">3</span>WBS・タスク一覧
-  </button>
-  <button class="tab-btn" onclick="switchTab('mindmap',this)">
-    <span class="tab-num">4</span>マインドマップ（最新）
-  </button>
-  <button class="tab-btn" onclick="switchTab('feedback',this)">
-    <span class="tab-num">5</span>追加検討事項
-  </button>
+  <button class="tab-btn active" onclick="switchTab('overview',this)"><span class="tnum">1</span>戦略サマリー</button>
+  <button class="tab-btn" onclick="switchTab('data',this)"><span class="tnum">2</span>データ戦略（1st/0Party）</button>
+  <button class="tab-btn" onclick="switchTab('exec',this)"><span class="tnum">3</span>経営層向けテキスト要約</button>
+  <button class="tab-btn" onclick="switchTab('wbs',this)"><span class="tnum">4</span>WBS・タスク一覧</button>
+  <button class="tab-btn" onclick="switchTab('mindmap',this)"><span class="tnum">5</span>マインドマップ（最新）</button>
+  <button class="tab-btn" onclick="switchTab('feedback',this)"><span class="tnum">6</span>追加検討事項</button>
 </nav>
 
-<!-- ══════════════════════════════════════════════
-     TAB 1: 戦略サマリー
-══════════════════════════════════════════════ -->
+<!-- ════════ TAB 1: 戦略サマリー ════════ -->
 <div id="tab-overview" class="panel active">
-
-  <div class="section-title">KPI・前提数値</div>
+  <div class="stitle">KPI・前提数値</div>
   <div class="kpi-grid">
-    <div class="kpi-card kpi-accent">
-      <div class="kpi-label">長田広告 既存顧客基盤</div>
-      <div class="kpi-value">26,000<span> 社</span></div>
-      <div class="kpi-sub">年間名刺獲得 100,000枚</div>
-    </div>
-    <div class="kpi-card kpi-blue">
-      <div class="kpi-label">初月サブスク単価</div>
-      <div class="kpi-value">¥20,000</div>
-      <div class="kpi-sub">初期費0円・月額継続課金</div>
-    </div>
-    <div class="kpi-card kpi-teal">
-      <div class="kpi-label">トライアル先行顧客数</div>
-      <div class="kpi-value">3〜5<span> 社</span></div>
-      <div class="kpi-sub">既存広告運用顧客から選定</div>
-    </div>
-    <div class="kpi-card kpi-purple">
-      <div class="kpi-label">長田広告トス開始目安</div>
-      <div class="kpi-value">7<span> ヶ月目〜</span></div>
-      <div class="kpi-sub">事例作成後に本格展開</div>
-    </div>
+    <div class="kpi-card kpi-a"><div class="kpi-label">長田広告 既存顧客基盤</div><div class="kpi-val">26,000<span> 社</span></div><div class="kpi-sub">年間名刺獲得 100,000枚</div></div>
+    <div class="kpi-card kpi-b"><div class="kpi-label">初月サブスク単価</div><div class="kpi-val">¥20,000</div><div class="kpi-sub">初期費0円・月額継続課金</div></div>
+    <div class="kpi-card kpi-t"><div class="kpi-label">トライアル先行顧客数</div><div class="kpi-val">3〜5<span> 社</span></div><div class="kpi-sub">既存広告運用顧客から選定</div></div>
+    <div class="kpi-card kpi-p"><div class="kpi-label">長田広告トス開始目安</div><div class="kpi-val">7<span> ヶ月目〜</span></div><div class="kpi-sub">事例作成後に本格展開</div></div>
   </div>
 
-  <div class="section-title">3つの戦略軸</div>
+  <div class="stitle">3つの戦略軸</div>
   <div class="card-grid3">
     <div class="card">
-      <div class="card-header">
-        <div class="card-dot" style="background:var(--teal)"></div>
-        <div class="card-title">① メディア戦略</div>
-      </div>
+      <div class="card-header"><div class="cdot" style="background:var(--teal)"></div><div class="ctitle">① メディア戦略</div></div>
       <ul class="card-body">
         <li>リードプラス保有ドメインでDB型サイトを構築</li>
         <li>サブディレクトリ型で業種横断のSEO資産を集約</li>
         <li>1KW＝1URL＝複数社比較でカニバリを回避</li>
-        <li>0Party診断コンテンツで意図データを取得</li>
         <li>H2/H3監修型リッチコンテンツでE-E-A-T担保</li>
+        <li>0Party診断コンテンツで意図データを取得</li>
+        <li>会員登録誘導で1st Partyデータ（確定ID）を取得</li>
         <li>被リンク集約でドメインパワーを一元育成</li>
       </ul>
     </div>
     <div class="card">
-      <div class="card-header">
-        <div class="card-dot" style="background:var(--amber)"></div>
-        <div class="card-title">② 収益モデル設計</div>
-      </div>
+      <div class="card-header"><div class="cdot" style="background:var(--amber)"></div><div class="ctitle">② データ取得・収益モデル</div></div>
       <ul class="card-body">
+        <li>推定ID（IM-UID）→ 0Party診断 → 確定ID（メール）の3段階取得</li>
+        <li>LeadPlusOneがデータ統合基盤として機能</li>
         <li>Phase 1：月額¥20,000 サブスク（HP制作・運用）</li>
         <li>Phase 2：サブスク＋送客1件あたり成果報酬</li>
         <li>Phase 3：ASP型（掲載無料・送客課金のみ）</li>
-        <li>LP内に計測リンクを仕込んだアドアフィ運用</li>
-        <li>参考：ゼクシィ型（冠婚葬祭）/スーモ型（建築）</li>
+        <li>LP内計測リンクを仕込んだアドアフィ運用</li>
       </ul>
     </div>
     <div class="card">
-      <div class="card-header">
-        <div class="card-dot" style="background:var(--coral)"></div>
-        <div class="card-title">③ 営業・トライアル設計</div>
-      </div>
+      <div class="card-header"><div class="cdot" style="background:var(--coral)"></div><div class="ctitle">③ 営業・トライアル設計</div></div>
       <ul class="card-body">
         <li>広告運用受注を本体にLP・掲載を無償でセット</li>
         <li>無償モニター or 成果報酬の2択でリスクゼロ提案</li>
@@ -533,440 +271,480 @@ body {
     </div>
   </div>
 
-  <div class="section-title">営業展開ロードマップ</div>
+  <div class="stitle">営業展開ロードマップ</div>
   <div class="timeline">
     <div class="tl-card">
-      <div class="tl-head" style="background:var(--blue)">
-        <div class="tl-phase">PHASE 0</div>
-        <div class="tl-period">〜1ヶ月</div>
-        <div class="tl-theme">準備・設計</div>
-      </div>
+      <div class="tl-head" style="background:var(--blue)"><div class="tl-phase">PHASE 0</div><div class="tl-period">〜1ヶ月</div><div class="tl-theme">準備・設計</div></div>
       <div class="tl-body">
-        <div class="tl-item"><span class="tl-check">✓</span>DB型ドメイン取得・ブランドネーミング</div>
-        <div class="tl-item"><span class="tl-check">✓</span>SERPs調査・KW策定（3業種）</div>
-        <div class="tl-item"><span class="tl-check">✓</span>ワイヤーフレーム・LP仕様書作成</div>
-        <div class="tl-item"><span class="tl-check">✓</span>コンテンツ体制決定（人/AI/ハイブリッド）</div>
-        <div class="tl-item"><span class="tl-check">✓</span>法務整備（PP/利規/Cookie同意）</div>
-        <div class="tl-item"><span class="tl-check">✓</span>長田広告と営業スクリプト合意</div>
+        <div class="tl-item"><span class="tck">✓</span>DB型ドメイン取得・ブランドネーミング</div>
+        <div class="tl-item"><span class="tck">✓</span>SERPs調査・KW策定（3業種）</div>
+        <div class="tl-item"><span class="tck">✓</span>ワイヤーフレーム・LP仕様書作成</div>
+        <div class="tl-item"><span class="tck">✓</span>コンテンツ体制決定（人/AI/ハイブリッド）</div>
+        <div class="tl-item"><span class="tck">✓</span>法務整備（PP/利規/Cookie同意）</div>
+        <div class="tl-item"><span class="tck">✓</span>ssGTM・IM-UIDタグ設置設計</div>
       </div>
     </div>
     <div class="tl-card">
-      <div class="tl-head" style="background:var(--amber)">
-        <div class="tl-phase">PHASE 1</div>
-        <div class="tl-period">2〜4ヶ月目</div>
-        <div class="tl-theme">既存顧客トライアル</div>
-      </div>
+      <div class="tl-head" style="background:var(--amber)"><div class="tl-phase">PHASE 1</div><div class="tl-period">2〜4ヶ月目</div><div class="tl-theme">既存顧客トライアル</div></div>
       <div class="tl-body">
-        <div class="tl-item"><span class="tl-check">✓</span>モニター3〜5社獲得・契約形態確定</div>
-        <div class="tl-item"><span class="tl-check">✓</span>先行コンテンツ10本制作・公開</div>
-        <div class="tl-item"><span class="tl-check">✓</span>LP制作・GA4/CAPI設定完了</div>
-        <div class="tl-item"><span class="tl-check">✓</span>ssGTM・IM-UID・LeadPlusOne連携</div>
-        <div class="tl-item"><span class="tl-check">✓</span>PV 1,000到達後に診断コンテンツ設置</div>
-        <div class="tl-item"><span class="tl-check">✓</span>被リンク（DR30以上）交換実施</div>
+        <div class="tl-item"><span class="tck">✓</span>モニター3〜5社獲得・契約形態確定</div>
+        <div class="tl-item"><span class="tck">✓</span>先行コンテンツ10本制作・公開</div>
+        <div class="tl-item"><span class="tck">✓</span>LP制作・GA4/CAPI設定完了</div>
+        <div class="tl-item"><span class="tck">✓</span>IM-UID→0Party診断設置（PV1,000〜）</div>
+        <div class="tl-item"><span class="tck">✓</span>会員登録誘導で確定ID（メール）取得開始</div>
+        <div class="tl-item"><span class="tck">✓</span>LeadPlusOne連携・LINE連携実装</div>
       </div>
     </div>
     <div class="tl-card">
-      <div class="tl-head" style="background:var(--teal)">
-        <div class="tl-phase">PHASE 2</div>
-        <div class="tl-period">5〜6ヶ月目</div>
-        <div class="tl-theme">データ蓄積・事例化</div>
-      </div>
+      <div class="tl-head" style="background:var(--teal)"><div class="tl-phase">PHASE 2</div><div class="tl-period">5〜6ヶ月目</div><div class="tl-theme">データ蓄積・事例化</div></div>
       <div class="tl-body">
-        <div class="tl-item"><span class="tl-check">✓</span>CVR・送客数・LINE登録数の集計</div>
-        <div class="tl-item"><span class="tl-check">✓</span>モニター事例の営業資料化</div>
-        <div class="tl-item"><span class="tl-check">✓</span>成果報酬単価の確定</div>
-        <div class="tl-item"><span class="tl-check">✓</span>AI LPO自動最適化サイクル開始</div>
-        <div class="tl-item"><span class="tl-check">✓</span>計測リンク×アドアフィ設計完了</div>
+        <div class="tl-item"><span class="tck">✓</span>CVR・送客数・LINE登録数の集計</div>
+        <div class="tl-item"><span class="tck">✓</span>0Party×1st Partyのセグメント統合</div>
+        <div class="tl-item"><span class="tck">✓</span>モニター事例の営業資料化</div>
+        <div class="tl-item"><span class="tck">✓</span>成果報酬単価の確定</div>
+        <div class="tl-item"><span class="tck">✓</span>計測リンク×アドアフィ設計完了</div>
       </div>
     </div>
     <div class="tl-card">
-      <div class="tl-head" style="background:var(--purple)">
-        <div class="tl-phase">PHASE 3</div>
-        <div class="tl-period">7ヶ月目〜</div>
-        <div class="tl-theme">長田広告へのトス開始</div>
-      </div>
+      <div class="tl-head" style="background:var(--purple)"><div class="tl-phase">PHASE 3</div><div class="tl-period">7ヶ月目〜</div><div class="tl-theme">長田広告へのトス</div></div>
       <div class="tl-body">
-        <div class="tl-item"><span class="tl-check">✓</span>事例あり提案資料を全営業に展開</div>
-        <div class="tl-item"><span class="tl-check">✓</span>名刺10万枚メール配信キャンペーン</div>
-        <div class="tl-item"><span class="tl-check">✓</span>月額2万サブスク正式受注体制整備</div>
-        <div class="tl-item"><span class="tl-check">✓</span>ASP型（送客課金）移行設計</div>
-        <div class="tl-item"><span class="tl-check">✓</span>監修サービスの事業化検討</div>
+        <div class="tl-item"><span class="tck">✓</span>事例あり提案資料を全営業に展開</div>
+        <div class="tl-item"><span class="tck">✓</span>名刺10万枚メール配信キャンペーン</div>
+        <div class="tl-item"><span class="tck">✓</span>月額2万サブスク正式受注体制整備</div>
+        <div class="tl-item"><span class="tck">✓</span>ASP型（送客課金）移行設計</div>
+        <div class="tl-item"><span class="tck">✓</span>1st Partyデータの外販・純広告展開</div>
       </div>
     </div>
   </div>
 
-  <div class="section-title">競合優位性</div>
+  <div class="stitle">競合優位性</div>
   <div class="win-grid">
-    <div class="win-card">
-      <div class="win-label">WIN #1</div>
-      <div class="win-title">オフライン信頼接点</div>
-      <div class="win-body">長田広告の26,000社・年10万枚名刺という対面営業基盤。競合（BitStar等）はWeb完結型のため決定的な差異。</div>
-    </div>
-    <div class="win-card">
-      <div class="win-label">WIN #2</div>
-      <div class="win-title">業種特化データ</div>
-      <div class="win-body">建設・医療・地方に特化した業種ベンチマークDB。競合は飲食・美容・小売中心で地方×YMYL領域をカバーできていない。</div>
-    </div>
-    <div class="win-card">
-      <div class="win-label">WIN #3</div>
-      <div class="win-title">LeadPlusOne統合解析</div>
-      <div class="win-body">HP制作・運用・解析・改善まで一気通貫で即提供可能。競合はいずれか1層のみ対応で、全層統合は「今後展望」段階。</div>
-    </div>
+    <div class="win-card"><div class="wlabel">WIN #1</div><div class="wtitle">オフライン信頼接点</div><div class="wbody">長田広告の26,000社・年10万枚名刺という対面営業基盤。競合（BitStar等）はWeb完結型のため決定的な差異。</div></div>
+    <div class="win-card"><div class="wlabel">WIN #2</div><div class="wtitle">業種特化データ資産</div><div class="wbody">建設・医療・地方に特化した業種ベンチマークDB。掲載社から継続的に取得する1st Partyデータが競合模倣不可の堀を形成。</div></div>
+    <div class="win-card"><div class="wlabel">WIN #3</div><div class="wtitle">LeadPlusOne統合解析</div><div class="wbody">HP制作・運用・解析・改善まで一気通貫。0Party→確定IDの名寄せパイプラインが広告配信精度を継続的に向上させる。</div></div>
   </div>
+
+  <div id="comment-overview" class="comment-wrap"></div>
 </div>
 
+<!-- ════════ TAB 2: データ戦略 ════════ -->
+<div id="tab-data" class="panel">
+  <div class="stitle">1st Partyデータ × 0Partyデータ 取得戦略</div>
 
-<!-- ══════════════════════════════════════════════
-     TAB 2: 経営層向けテキスト要約
-══════════════════════════════════════════════ -->
+  <div class="data-insight">
+    <div class="di-title">🔑 YMYL領域における1st Partyデータ取得の意義</div>
+    <div class="di-grid">
+      <div class="di-col">
+        <h4>なぜYMYL領域で1st Partyが特に重要か</h4>
+        <ul>
+          <li>クリニック・葬祭・建設はGoogleがE-E-A-T（経験・専門性・権威・信頼）を最も厳しく評価するYMYL領域</li>
+          <li>サードパーティCookieが消滅しつつある中、ユーザーが自ら提供した1st Partyデータだけが広告配信精度を担保できる唯一の資産になる</li>
+          <li>医療・葬祭・建設は検索から予約まで「クローズドな意思決定」をするため、一度信頼を得たプラットフォームのリターゲティングが特に効果的</li>
+          <li>1st Partyデータを蓄積したDB型メディアは、将来的に「業種別データ外販」「純広告の付加価値化」が可能になる唯一のアセット</li>
+        </ul>
+      </div>
+      <div class="di-col">
+        <h4>0Partyと1st Partyの取得連携の仕組み</h4>
+        <ul>
+          <li>0Partyデータ（診断回答）が「意図・意思」を明示的に教えてくれることで、その後の1st Partyデータ（行動ログ）の解釈精度が格段に上がる</li>
+          <li>「悩み・予算・希望時期」（0Party）を先に把握してから「どのページを閲覧したか」（1st Party）を見ることで、ユーザーのフェーズを正確に判定できる</li>
+          <li>0Partyで高意図ユーザーを特定 → 確定ID取得（会員登録）を誘導 → LeadPlusOneでCRMセグメントに昇格、の3ステップが肝</li>
+          <li>両データが統合されることで「誰に」「何を」「いつ」送るかが自動化でき、送客精度の劣化しないアドアフィ基盤になる</li>
+        </ul>
+      </div>
+    </div>
+    <div class="di-note">💡 重要な考え方：0Partyデータは「ユーザーの声明」、1st Partyデータは「ユーザーの行動」。この2つが揃って初めて個人の購買意図が立体的に見える。YMYL領域では特に「声明と行動の一致」を確認してからアプローチすることで、信頼を損なわない高精度なマーケティングが実現できる。</div>
+  </div>
+
+  <div class="data-layer">
+    <div class="dl-title">データ取得の4レイヤー構造 <span class="dl-badge">全てLeadPlusOneに統合</span></div>
+    <div class="dl-grid">
+      <div class="dl-col">
+        <div class="dl-head" style="background:#6366F1">📡 推定ID層（IM-UID）</div>
+        <div class="dl-body">
+          <div class="dl-item"><div class="dl-dot" style="background:#6366F1"></div>サイト訪問時に自動取得。Cookie不要・iOS対応</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#6366F1"></div>匿名ユーザーの行動ログを収集（PV・滞在時間・離脱点）</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#6366F1"></div>広告リターゲティングに活用（Meta/Google）</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#6366F1"></div>設置方法：ssGTM経由のタグ設置のみ（開発不要）</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#6366F1"></div>タイミング：サイト公開と同時（Phase 0完了時）</div>
+        </div>
+      </div>
+      <div class="dl-col">
+        <div class="dl-head" style="background:#F5821E">🎯 0Party層（診断・アンケート）</div>
+        <div class="dl-body">
+          <div class="dl-item"><div class="dl-dot" style="background:#F5821E"></div>ユーザーが自発的に申告する意図・希望データ</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#F5821E"></div>クリニック：悩み部位・希望施術・予算・検討時期</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#F5821E"></div>冠婚葬祭：規模・宗教・重視ポイント・予算</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#F5821E"></div>建設水道：工事種別・物件タイプ・エリア・急ぎ度</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#F5821E"></div>設置タイミング：PV 1,000到達後（Phase 1中盤）</div>
+        </div>
+      </div>
+      <div class="dl-col">
+        <div class="dl-head" style="background:#0D9488">🔐 確定ID層（1st Party）</div>
+        <div class="dl-body">
+          <div class="dl-item"><div class="dl-dot" style="background:#0D9488"></div>ユーザーの同意を得た実名データ（メールアドレス）</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#0D9488"></div>取得手段：診断結果保存・比較ブックマーク・予約</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#0D9488"></div>ハッシュ化してMeta/Google広告にアップロード→Lookalike配信</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#0D9488"></div>LeadPlusOneでIM-UIDと名寄せして行動全履歴を統合</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#0D9488"></div>YMYL領域では同意取得フロー（プライバシーポリシー）が必須</div>
+        </div>
+      </div>
+    </div>
+    <div class="dl-flow">
+      <div class="dl-step">① IM-UID取得（訪問時）</div><div class="dl-arrow">→</div>
+      <div class="dl-step">② 0Party取得（診断回答）</div><div class="dl-arrow">→</div>
+      <div class="dl-step">③ 確定ID取得（会員登録）</div><div class="dl-arrow">→</div>
+      <div class="dl-step">④ LeadPlusOne統合</div><div class="dl-arrow">→</div>
+      <div class="dl-step">⑤ セグメント別自動追客</div><div class="dl-arrow">→</div>
+      <div class="dl-step">⑥ 広告Lookalike/リターゲ</div>
+    </div>
+    <div class="dl-note">⚠️ YMYL領域の注意点：医療・葬祭コンテンツを含むDBサイトでの個人情報取得は、プライバシーポリシー・利用規約の事前整備（A-6）とCookie同意バナーの実装が法的義務。取得後のデータ管理・第三者提供の可否も明記が必要。</div>
+  </div>
+
+  <div class="stitle">1st Partyデータの活用シーン（業種別）</div>
+  <div class="card-grid3">
+    <div class="card">
+      <div class="card-header"><div class="cdot" style="background:#1E5FA8"></div><div class="ctitle">クリニック（医療 YMYL）</div></div>
+      <ul class="card-body">
+        <li><strong>0Party：</strong>「二重整形・目元・鼻・脂肪吸引」等の部位と予算・時期</li>
+        <li><strong>1st Party：</strong>閲覧した施術ページ・料金ページ・院長紹介ページの順序</li>
+        <li><strong>統合活用：</strong>「二重希望・予算30万円・3ヶ月以内」×「料金ページ3回訪問」→ 高意図セグメントとして院に送客</li>
+        <li><strong>広告：</strong>確定IDのLookalike配信で類似ユーザーへのリスティングを最適化</li>
+        <li><strong>LINE：</strong>「カウンセリング予約はLINEから」ボタンでLP→LINE接続</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="cdot" style="background:#0D9488"></div><div class="ctitle">冠婚葬祭（緊急ニーズ）</div></div>
+      <ul class="card-body">
+        <li><strong>0Party：</strong>「宗教・規模・会場重視ポイント（料理/立地/価格）・招待人数」</li>
+        <li><strong>1st Party：</strong>式場詳細の閲覧回数・パンフDL・口コミ閲覧順序</li>
+        <li><strong>統合活用：</strong>葬祭は緊急性が高く検討期間が短い。1st Party行動で「閲覧から48時間以内」のユーザーを特定してLINE自動通知</li>
+        <li><strong>広告：</strong>「葬儀社 近く」等の緊急クエリにリスティングでピンポイント配信</li>
+        <li><strong>LINE：</strong>「いざという時のために友達追加」で事前登録を促す</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="cdot" style="background:#166534"></div><div class="ctitle">建設・水道（地域ニーズ）</div></div>
+      <ul class="card-body">
+        <li><strong>0Party：</strong>「工事種別（リフォーム/新築/水まわり）・物件タイプ・エリア・急ぎ度・予算感」</li>
+        <li><strong>1st Party：</strong>施工事例の閲覧業種・問い合わせフォームの閲覧有無・地図クリック</li>
+        <li><strong>統合活用：</strong>「水まわりトラブル・急ぎ・〇〇市」と申告したユーザーが地図クリック→即座に最寄り業者LPへ送客</li>
+        <li><strong>広告：</strong>地域ターゲ×施工種別のリスティングに確定IDのLookalike</li>
+        <li><strong>LINE：</strong>「無料見積もりはLINEから」でLINE登録率が高い</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="comment-data" class="comment-wrap"></div>
+</div>
+
+<!-- ════════ TAB 3: 経営層向けテキスト要約 ════════ -->
 <div id="tab-exec" class="panel">
-
-  <div class="exec-header">
-    <div class="exec-eyebrow">EXECUTIVE SUMMARY</div>
-    <div class="exec-headline">長田広告の顧客基盤を活用した<br>HP制作入口型・デジタルマーケティング新規事業「MARUTTO構想」</div>
-    <div class="exec-lead">看板広告を主力とする長田広告の既存顧客26,000社に対し、HP制作を入口としたデジタルマーケティング支援サービスを新規提案。リードプラスがDB型メディア・データ計測・CRM基盤を提供し、成果報酬型の収益モデルへ段階的に移行することで、多層的な収益構造を構築する。</div>
+  <div class="exec-hero">
+    <div class="exec-ey">EXECUTIVE SUMMARY</div>
+    <div class="exec-h">長田広告の顧客基盤を活用した<br>HP制作入口型・デジタルマーケティング新規事業「MARUTTO構想」</div>
+    <div class="exec-lead">看板広告を主力とする長田広告の既存顧客26,000社に対し、HP制作を入口としたデジタルマーケティング支援サービスを新規提案。リードプラスがDB型メディア・データ計測・CRM基盤を提供し、成果報酬型の収益モデルへ段階的に移行することで多層的な収益構造を構築する。</div>
   </div>
 
-  <div class="exec-section">
-    <div class="exec-section-title">📌 背景と課題認識</div>
+  <div class="exec-sec">
+    <div class="exec-stitle">📌 背景と課題認識</div>
     <div class="exec-box">
-      <p>長田広告は看板・OOH広告領域で強固なシェアを持つ一方、<strong>既存顧客へのデジタル化提案ができていない</strong>という構造的な課題を抱えている。小規模企業のHP未保有率は12.5%、開設済みでも45%が月1回以下の更新しかできていない状況であり、デジタル支援のニーズは顕在化している。</p>
-      <p>リードプラスはWebマーケティングの技術基盤を持つが、長田広告が持つ<strong>年間10万枚の名刺獲得力・26,000社の対面営業接点</strong>を自社単独では代替できない。この両社の強みを組み合わせることで、他社が模倣困難な差別化ポジションを取ることができる。</p>
-      <div class="exec-highlight">
-        ポストCookie時代において「DB型メディア × 1st Partyデータ × CRM連携」は現在最も優位性の高いビジネスモデルの一つ。リードプラスはこの構造をいち早く自社のサービス体系に組み込む。
-      </div>
+      <p>長田広告は看板・OOH広告領域で強固なシェアを持つ一方、<strong>既存顧客へのデジタル化提案ができていない</strong>という構造的な課題を抱えている。小規模企業のHP未保有率は12.5%、開設済みでも45%が月1回以下の更新しかできていない。</p>
+      <p>リードプラスはWebマーケティングの技術基盤を持つが、長田広告が持つ<strong>年間10万枚の名刺獲得力・26,000社の対面営業接点</strong>は自社単独では代替できない。</p>
+      <div class="exec-hl">ポストCookie時代において「DB型メディア × 1st Partyデータ × CRM連携」は現在最も優位性の高いビジネスモデルの一つ。クリニック・葬祭・建設といったYMYL領域では特に、ユーザーが同意した上で提供する1st Partyデータが広告配信精度を担保できる唯一の資産であり、このデータ基盤を早期に構築することが中長期的な競争優位の源泉となる。</div>
     </div>
   </div>
 
-  <div class="exec-section">
-    <div class="exec-section-title">🎯 事業の目的と構造</div>
+  <div class="exec-sec">
+    <div class="exec-stitle">🎯 事業の目的・構造・データ戦略</div>
     <div class="exec-box">
-      <p>本構想の目的は3層に整理できる。</p>
       <p><strong>① リード獲得：</strong>長田広告の顧客（クリニック・冠婚葬祭・建設水道）へのHP制作提案を通じ、リードプラスが新規BtoBリードを獲得する。</p>
-      <p><strong>② データ資産化：</strong>リードプラスが保有するDB型メディアに0Party/1st Partyデータを蓄積し、自社のCRM（LeadPlusOne）と連携。広告配信精度・顧客LTVの向上に活用する。</p>
-      <p><strong>③ 収益多層化：</strong>月額サブスク（¥20,000/月）から成果報酬型（送客課金）、将来的にはASP型（掲載無料・課金のみ）へ段階的に収益モデルを進化させる。</p>
-      <div class="exec-2col" style="margin-top:16px">
-        <div class="exec-metric">
-          <div class="exec-metric-value">2027<span>年8月期</span></div>
-          <div class="exec-metric-label">粗利 ¥54M 目標（顧客889社・月2万サブスク）</div>
-        </div>
-        <div class="exec-metric">
-          <div class="exec-metric-value">3<span>年後</span></div>
-          <div class="exec-metric-label">粗利 ¥355M 目標（顧客2,847社・拡大期）</div>
-        </div>
+      <p><strong>② データ資産化（最重要）：</strong>リードプラスが保有するDB型メディアに0Party/1st Partyデータを段階的に蓄積し、LeadPlusOneと連携させる。具体的には「IM-UIDによる推定ID取得（訪問時）→ 無料診断による0Party取得（意図・予算・時期）→ 会員登録による確定ID（メールアドレス）取得」の3段階で、ユーザーの声明と行動を統合した高精度なデータ資産を形成する。YMYL領域のユーザーは一度信頼を得たプラットフォームからのアプローチに反応しやすく、適切なセグメントでのリターゲティングが特に効果的。</p>
+      <p><strong>③ 収益多層化：</strong>月額サブスク（¥20,000/月）から成果報酬型（送客課金）、将来的にはASP型（掲載無料・課金のみ）へ段階的に進化させる。1st Partyデータが蓄積されれば「データ外販」「純広告の付加価値化」という新たな収益軸も生まれる。</p>
+      <div class="exec-2col">
+        <div class="exec-metric"><div class="exec-mv">2027<span>年8月期</span></div><div class="exec-ml">粗利 ¥54M 目標（顧客889社・月2万サブスク）</div></div>
+        <div class="exec-metric"><div class="exec-mv">3<span>年後</span></div><div class="exec-ml">粗利 ¥355M 目標（顧客2,847社・拡大期）</div></div>
       </div>
     </div>
   </div>
 
-  <div class="exec-section">
-    <div class="exec-section-title">⚠️ 主なリスクと対策</div>
+  <div class="exec-sec">
+    <div class="exec-stitle">⚠️ 主なリスクと対策</div>
     <div class="exec-box">
-      <p><strong>薬機法・医療広告ガイドライン：</strong>クリニック向けコンテンツ・LPはYMYL領域のため、誇大表現・比較広告に規制がある。外部薬機法コンサルへの初期チェック依頼（10〜20万円）でチェックリストを内製化し、LeadPlusOneのAI校正機能で一次チェックを自動化する。</p>
-      <p><strong>長田広告の名刺データ供給リスク：</strong>名刺リストが安定供給されない場合、Phase 3の営業展開が前提から崩れる。名刺のリスト化・配信リソース・供給継続の合意を事前に取り付けておくことが必須条件。</p>
-      <p><strong>SEO/AIOの不確実性：</strong>GoogleのAI Overview普及によりDB型サイトへのオーガニック流入が変化する可能性がある。早期からAIO対策（コンテンツの引用されやすい構造化）を意識したコンテンツ設計を行う。</p>
+      <p><strong>薬機法・医療広告ガイドライン：</strong>クリニック向けコンテンツ・LPはYMYL領域のため誇大表現・比較広告に規制がある。外部コンサルへの初期チェック依頼（10〜20万円）でチェックリストを内製化し、LeadPlusOneのAI校正機能で一次チェックを自動化する。</p>
+      <p><strong>1st Partyデータ取得における同意管理リスク：</strong>YMYL領域で個人情報を取得する際、Cookie同意バナー・プライバシーポリシー・利用規約の整備なしにIM-UIDタグやフォームを稼働させると個人情報保護法違反になるリスクがある。データ取得の前に法務整備を完了させることが絶対条件。</p>
+      <p><strong>長田広告の名刺データ供給リスク：</strong>名刺リストが安定供給されない場合、Phase 3の営業展開が前提から崩れる。リスト化・配信リソース・供給継続の合意を事前に取り付けることが必須。</p>
     </div>
   </div>
 
-  <div class="exec-section">
-    <div class="exec-section-title">✅ 経営判断が必要な事項</div>
+  <div class="exec-sec">
+    <div class="exec-stitle">✅ 経営判断が必要な事項</div>
     <div class="exec-box">
-      <p><strong>① LP設置先のドメイン方針：</strong>顧客ドメイン内への設置 vs リードプラス保有ドメインへの設置。<strong>推奨：リードプラス保有ドメインのサブディレクトリ設置</strong>（データ主権・SEO資産の自社保有が理由）。</p>
+      <p><strong>① LP設置先のドメイン方針：</strong>顧客ドメイン内への設置 vs リードプラス保有ドメインへの設置。<strong>推奨：リードプラス保有ドメインのサブディレクトリ設置</strong>（データ主権・SEO資産・1st Partyデータの自社保有が理由）。</p>
       <p><strong>② コンテンツ制作体制：</strong>人材採用 vs AI活用 vs 外注の3択。YMYL領域（クリニック）は「ディレクター＋外注ライター＋AI薬機法チェック」のハイブリッドを推奨。非YMYL（建設・葬祭）はAI生成＋社内編集でコスト削減可能。</p>
-      <p><strong>③ アドアフィ展開の意思決定：</strong>LP内に自社計測リンクを仕込んでアドアフィ運用することで外部ASP手数料（10〜20%）を削減し、CVRデータを自社蓄積できる。Phase 2（オーガニック月1万PV超）のタイミングで広告を乗せるステップを承認するか。</p>
+      <p><strong>③ アドアフィ展開の意思決定：</strong>LP内に自社計測リンクを仕込んでアドアフィ運用することで外部ASP手数料（10〜20%）を削減し、CVRデータと1st Partyデータを自社蓄積できる。Phase 2（オーガニック月1万PV超）のタイミングで広告を乗せるステップを承認するか。</p>
     </div>
   </div>
+
+  <div id="comment-exec" class="comment-wrap"></div>
 </div>
 
-
-<!-- ══════════════════════════════════════════════
-     TAB 3: WBS・タスク一覧
-══════════════════════════════════════════════ -->
+<!-- ════════ TAB 4: WBS ════════ -->
 <div id="tab-wbs" class="panel">
-
-  <div class="exec-header" style="padding:20px 24px;margin-bottom:20px">
-    <div class="exec-eyebrow">WBSについて</div>
-    <div class="exec-headline" style="font-size:16px;margin-bottom:8px">WBSの意義・目的・優先度の考え方</div>
-    <div class="exec-lead" style="font-size:12px">本WBSは「HP制作の実施」という大目的に向けたタスクを、調査・設計→コンテンツ→掲載社獲得→収益設計→計測環境→アドアフィ展開の6大項目で管理します。<br>優先度は「最高（ブロッカー型：これがないと後続が進まない）」「高（早期着手で全体加速）」「中（Phase 2以降でも可）」の3段階です。依存タスクが黄色背景で示されているものは、前のタスクが完了するまで着手できません。</div>
+  <div class="exec-hero" style="padding:18px 22px;margin-bottom:18px">
+    <div class="exec-ey">WBS OVERVIEW</div>
+    <div class="exec-h" style="font-size:15px;margin-bottom:6px">WBSの意義・目的・優先度の考え方</div>
+    <div class="exec-lead" style="font-size:11.5px">本WBSは「HP制作の実施」という大目的に向けたタスクを6大項目で管理します。<br>優先度「最高」＝ブロッカー（これがないと後続が進まない）／「高」＝早期着手で全体加速／「中」＝Phase 2以降でも可。<br>🔵 インジゴ左罫線のタスクは1st Partyデータ取得に関連する重点タスクです。</div>
   </div>
 
   <div class="wbs-legend">
-    <div class="legend-item"><div class="legend-dot" style="background:#1E3A5F"></div>A：調査・設計</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#1E5FA8"></div>B：コンテンツ</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#0D9488"></div>C：掲載社獲得</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#534AB7"></div>D：収益・計測</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#166534"></div>E：計測環境</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#993C1D"></div>F：アドアフィ</div>
-    <div class="legend-item"><div class="prio-badge" style="background:#FECACA;color:#991B1B">最高</div>ブロッカー（必須先行）</div>
-    <div class="legend-item"><div class="prio-badge" style="background:#FED7AA;color:#92400E">高</div>早期着手推奨</div>
-    <div class="legend-item"><div class="prio-badge" style="background:#D1FAE5;color:#065F46">中</div>Phase 2以降でも可</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#FEF9C3"></div>黄色背景：前タスクへの依存あり</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#1E3A5F"></div>A：調査・設計</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#1E5FA8"></div>B：コンテンツ</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#0D9488"></div>C：掲載社獲得</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#534AB7"></div>D：収益・計測</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#166534"></div>E：計測環境</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#9F3412"></div>F：アドアフィ</div>
+    <div class="leg-item"><div class="pb" style="background:#FECACA;color:#991B1B">最高</div>ブロッカー</div>
+    <div class="leg-item"><div class="pb" style="background:#FEF3C7;color:#92400E">高</div>早期着手</div>
+    <div class="leg-item"><div class="pb" style="background:#DCFCE7;color:#065F46">中</div>Phase 2以降</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#3730A3;border-radius:0"></div>🔵 インジゴ罫線：1st Party関連タスク</div>
   </div>
 
   <div id="wbs-content"></div>
 
+  <div id="comment-wbs" class="comment-wrap"></div>
 </div>
 
-
-<!-- ══════════════════════════════════════════════
-     TAB 4: マインドマップ（最新）
-══════════════════════════════════════════════ -->
+<!-- ════════ TAB 5: マインドマップ ════════ -->
 <div id="tab-mindmap" class="panel">
-
-  <div class="exec-header" style="padding:18px 24px;margin-bottom:20px">
-    <div class="exec-eyebrow">MIND MAP</div>
-    <div class="exec-headline" style="font-size:15px;margin-bottom:6px">MARUTTO構想 WBS全体構造（細粒度版）</div>
-    <div class="exec-lead" style="font-size:11px">HP制作の実施を大目的として、6大項目・44タスクの全体構造をツリー状に表示。各ノードは大項目（色分け）→中項目→タスクIDの階層で整理されています。</div>
+  <div class="exec-hero" style="padding:16px 22px;margin-bottom:18px">
+    <div class="exec-ey">MIND MAP</div>
+    <div class="exec-h" style="font-size:14px;margin-bottom:5px">MARUTTO構想 WBS全体構造（データ戦略強化版）</div>
+    <div class="exec-lead" style="font-size:11px">6大項目・44タスクの全体構造。<span style="background:rgba(99,102,241,.2);padding:1px 6px;border-radius:3px">データ取得パイプライン（推定ID→0Party→確定ID→LeadPlusOne）</span>を中心軸として配置。</div>
   </div>
 
-  <div class="mindmap-wrap">
-    <svg width="1200" height="760" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" style="min-width:900px">
-    <defs>
-      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-        <path d="M2 2L8 5L2 8" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
-      </marker>
-    </defs>
-
+  <div class="mm-wrap">
+    <svg width="1240" height="800" viewBox="0 0 1240 800" xmlns="http://www.w3.org/2000/svg" style="min-width:960px">
     <!-- ROOT -->
-    <rect x="490" y="340" width="220" height="52" rx="10" fill="#0D2240"/>
-    <text x="600" y="360" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="12" font-weight="700">MARUTTO構想</text>
-    <text x="600" y="378" text-anchor="middle" fill="#F5821E" font-family="Noto Sans JP,sans-serif" font-size="10">大目的：HP制作の実施</text>
+    <rect x="500" y="358" width="240" height="56" rx="12" fill="#0D2240"/>
+    <text x="620" y="378" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="13" font-weight="700">MARUTTO構想</text>
+    <text x="620" y="395" text-anchor="middle" fill="#F5821E" font-family="Noto Sans JP,sans-serif" font-size="10">大目的：HP制作の実施</text>
 
-    <!-- ── Aブランチ：調査・設計 ── -->
-    <line x1="490" y1="366" x2="340" y2="140" stroke="#CBD5E1" stroke-width="1" fill="none"/>
-    <rect x="220" y="112" width="160" height="36" rx="6" fill="#1E3A5F"/>
-    <text x="300" y="128" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="700">A｜調査・設計</text>
-    <text x="300" y="142" text-anchor="middle" fill="#93C5FD" font-family="Noto Sans JP,sans-serif" font-size="9">17タスク</text>
-    <!-- A子ノード -->
-    <g font-family="Noto Sans JP,sans-serif" font-size="9" fill="#1E3A5F">
-      <line x1="220" y1="130" x2="165" y2="56" stroke="#93C5FD" stroke-width="0.7" fill="none"/>
-      <rect x="60" y="40" width="110" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.5"/>
-      <text x="115" y="56" text-anchor="middle">競合・市場調査</text>
-      <text x="115" y="66" text-anchor="middle" fill="#6B7280" font-size="8">A-1-1〜A-1-3</text>
+    <!-- DATA PIPELINE（中央帯）-->
+    <rect x="390" y="430" width="460" height="32" rx="6" fill="#3730A3" opacity=".85"/>
+    <text x="620" y="444" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="9" font-weight="700">データ取得パイプライン</text>
+    <text x="620" y="456" text-anchor="middle" fill="#C7D2FE" font-family="Noto Sans JP,sans-serif" font-size="8">推定ID(IM-UID) → 0Party診断 → 確定ID(会員登録) → LeadPlusOne統合</text>
+    <line x1="620" y1="414" x2="620" y2="430" stroke="#3730A3" stroke-width="1.5" stroke-dasharray="3 2"/>
 
-      <line x1="220" y1="130" x2="165" y2="105" stroke="#93C5FD" stroke-width="0.7" fill="none"/>
-      <rect x="60" y="89" width="110" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.5"/>
-      <text x="115" y="105" text-anchor="middle">ブランド・ドメイン</text>
-      <text x="115" y="115" text-anchor="middle" fill="#6B7280" font-size="8">A-2-1〜A-2-3</text>
-
-      <line x1="220" y1="130" x2="165" y2="154" stroke="#93C5FD" stroke-width="0.7" fill="none"/>
-      <rect x="60" y="138" width="110" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.5"/>
-      <text x="115" y="154" text-anchor="middle">SERPs・KW調査</text>
-      <text x="115" y="164" text-anchor="middle" fill="#6B7280" font-size="8">A-3-1〜A-3-4</text>
-
-      <line x1="220" y1="130" x2="165" y2="203" stroke="#93C5FD" stroke-width="0.7" fill="none"/>
-      <rect x="60" y="187" width="110" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.5"/>
-      <text x="115" y="203" text-anchor="middle">サイト設計（WF）</text>
-      <text x="115" y="213" text-anchor="middle" fill="#6B7280" font-size="8">A-4-1〜A-4-3</text>
-
-      <line x1="220" y1="130" x2="165" y2="252" stroke="#93C5FD" stroke-width="0.7" fill="none"/>
-      <rect x="60" y="236" width="110" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.5"/>
-      <text x="115" y="252" text-anchor="middle">LP設計・ドメイン方針</text>
-      <text x="115" y="262" text-anchor="middle" fill="#6B7280" font-size="8">A-5-1〜A-5-3</text>
-
-      <line x1="220" y1="130" x2="165" y2="301" stroke="#93C5FD" stroke-width="0.7" fill="none"/>
-      <rect x="60" y="285" width="110" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.5"/>
-      <text x="115" y="301" text-anchor="middle">法務・ポリシー整備</text>
-      <text x="115" y="311" text-anchor="middle" fill="#6B7280" font-size="8">A-6-1〜A-6-2</text>
+    <!-- ══ A：調査・設計 ══ -->
+    <line x1="500" y1="372" x2="310" y2="138" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="196" y="112" width="170" height="36" rx="7" fill="#1E3A5F"/>
+    <text x="281" y="127" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="700">A｜調査・設計</text>
+    <text x="281" y="141" text-anchor="middle" fill="#93C5FD" font-family="Noto Sans JP,sans-serif" font-size="8">17タスク</text>
+    <g font-family="Noto Sans JP,sans-serif" font-size="8.5">
+      <line x1="196" y1="130" x2="148" y2="55" stroke="#93C5FD" stroke-width="0.7"/>
+      <rect x="28" y="39" width="124" height="22" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.5"/>
+      <text x="90" y="54" text-anchor="middle" fill="#1E3A5F">競合・市場調査 A-1</text>
+      <line x1="196" y1="130" x2="148" y2="98" stroke="#93C5FD" stroke-width="0.7"/>
+      <rect x="28" y="82" width="124" height="22" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.5"/>
+      <text x="90" y="97" text-anchor="middle" fill="#1E3A5F">ブランド・ドメイン A-2</text>
+      <line x1="196" y1="130" x2="148" y2="141" stroke="#93C5FD" stroke-width="0.7"/>
+      <rect x="28" y="125" width="124" height="22" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.5"/>
+      <text x="90" y="140" text-anchor="middle" fill="#1E3A5F">SERPs・KW調査 A-3</text>
+      <line x1="196" y1="130" x2="148" y2="184" stroke="#93C5FD" stroke-width="0.7"/>
+      <rect x="28" y="168" width="124" height="22" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.5"/>
+      <text x="90" y="183" text-anchor="middle" fill="#1E3A5F">サイト設計（WF）A-4</text>
+      <line x1="196" y1="130" x2="148" y2="227" stroke="#93C5FD" stroke-width="0.7"/>
+      <rect x="28" y="211" width="124" height="22" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.5"/>
+      <text x="90" y="226" text-anchor="middle" fill="#1E3A5F">LP設計・ドメイン方針 A-5</text>
+      <line x1="196" y1="130" x2="148" y2="270" stroke="#93C5FD" stroke-width="0.7"/>
+      <rect x="28" y="254" width="124" height="22" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.5"/>
+      <text x="90" y="269" text-anchor="middle" fill="#1E3A5F">法務・ポリシー整備 A-6</text>
     </g>
 
-    <!-- ── Bブランチ：コンテンツ ── -->
-    <line x1="490" y1="360" x2="360" y2="270" stroke="#CBD5E1" stroke-width="1" fill="none"/>
-    <rect x="230" y="244" width="145" height="36" rx="6" fill="#1E5FA8"/>
-    <text x="302" y="260" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="700">B｜コンテンツ</text>
-    <text x="302" y="274" text-anchor="middle" fill="#BAE6FD" font-family="Noto Sans JP,sans-serif" font-size="9">8タスク</text>
-    <!-- B子ノード -->
-    <g font-family="Noto Sans JP,sans-serif" font-size="9" fill="#1E3A5F">
-      <line x1="230" y1="262" x2="170" y2="350" stroke="#93C5FD" stroke-width="0.7" fill="none"/>
-      <rect x="60" y="334" width="115" height="24" rx="4" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="0.5"/>
-      <text x="117" y="350" text-anchor="middle">制作体制決定</text>
-      <text x="117" y="360" text-anchor="middle" fill="#6B7280" font-size="8">B-1-1〜B-1-3</text>
-
-      <line x1="230" y1="262" x2="170" y2="399" stroke="#93C5FD" stroke-width="0.7" fill="none"/>
-      <rect x="60" y="383" width="115" height="24" rx="4" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="0.5"/>
-      <text x="117" y="399" text-anchor="middle">薬機法チェック体制</text>
-      <text x="117" y="409" text-anchor="middle" fill="#6B7280" font-size="8">B-2-1〜B-2-2</text>
-
-      <line x1="230" y1="262" x2="170" y2="448" stroke="#93C5FD" stroke-width="0.7" fill="none"/>
-      <rect x="60" y="432" width="115" height="24" rx="4" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="0.5"/>
-      <text x="117" y="448" text-anchor="middle">先行コンテンツ制作</text>
-      <text x="117" y="458" text-anchor="middle" fill="#6B7280" font-size="8">B-3-1〜B-3-4</text>
+    <!-- ══ B：コンテンツ ══ -->
+    <line x1="500" y1="374" x2="340" y2="270" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="212" y="248" width="152" height="36" rx="7" fill="#1E5FA8"/>
+    <text x="288" y="263" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="700">B｜コンテンツ</text>
+    <text x="288" y="277" text-anchor="middle" fill="#BAE6FD" font-family="Noto Sans JP,sans-serif" font-size="8">8タスク</text>
+    <g font-family="Noto Sans JP,sans-serif" font-size="8.5">
+      <line x1="212" y1="266" x2="162" y2="330" stroke="#93C5FD" stroke-width="0.7"/>
+      <rect x="28" y="314" width="138" height="22" rx="4" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="0.5"/>
+      <text x="97" y="329" text-anchor="middle" fill="#1E5FA8">制作体制決定 B-1</text>
+      <line x1="212" y1="266" x2="162" y2="373" stroke="#93C5FD" stroke-width="0.7"/>
+      <rect x="28" y="357" width="138" height="22" rx="4" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="0.5"/>
+      <text x="97" y="372" text-anchor="middle" fill="#1E5FA8">薬機法チェック体制 B-2</text>
+      <line x1="212" y1="266" x2="162" y2="416" stroke="#93C5FD" stroke-width="0.7"/>
+      <rect x="28" y="400" width="138" height="22" rx="4" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="0.5"/>
+      <text x="97" y="415" text-anchor="middle" fill="#1E5FA8">先行コンテンツ10本 B-3</text>
     </g>
 
-    <!-- ── Cブランチ：掲載社獲得 ── -->
-    <line x1="490" y1="380" x2="360" y2="500" stroke="#CBD5E1" stroke-width="1" fill="none"/>
-    <rect x="225" y="474" width="155" height="36" rx="6" fill="#0D9488"/>
-    <text x="302" y="490" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="700">C｜掲載社獲得</text>
-    <text x="302" y="504" text-anchor="middle" fill="#A7F3D0" font-family="Noto Sans JP,sans-serif" font-size="9">7タスク</text>
-    <!-- C子ノード -->
-    <g font-family="Noto Sans JP,sans-serif" font-size="9" fill="#0D9488">
-      <line x1="225" y1="492" x2="175" y2="530" stroke="#6EE7B7" stroke-width="0.7" fill="none"/>
-      <rect x="60" y="514" width="120" height="24" rx="4" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="0.5"/>
-      <text x="120" y="530" text-anchor="middle" fill="#065F46">協力企業策定</text>
-      <text x="120" y="540" text-anchor="middle" fill="#6B7280" font-size="8">C-1-1〜C-1-3</text>
-
-      <line x1="225" y1="492" x2="175" y2="579" stroke="#6EE7B7" stroke-width="0.7" fill="none"/>
-      <rect x="60" y="563" width="120" height="24" rx="4" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="0.5"/>
-      <text x="120" y="579" text-anchor="middle" fill="#065F46">監修許可・H3入稿</text>
-      <text x="120" y="589" text-anchor="middle" fill="#6B7280" font-size="8">C-2-1〜C-2-2</text>
-
-      <line x1="225" y1="492" x2="175" y2="628" stroke="#6EE7B7" stroke-width="0.7" fill="none"/>
-      <rect x="60" y="612" width="120" height="24" rx="4" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="0.5"/>
-      <text x="120" y="628" text-anchor="middle" fill="#065F46">被リンク獲得</text>
-      <text x="120" y="638" text-anchor="middle" fill="#6B7280" font-size="8">C-3-1〜C-3-3（DR調査必須）</text>
+    <!-- ══ C：掲載社獲得 ══ -->
+    <line x1="500" y1="400" x2="330" y2="505" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="206" y="484" width="156" height="36" rx="7" fill="#0D9488"/>
+    <text x="284" y="499" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="700">C｜掲載社獲得</text>
+    <text x="284" y="513" text-anchor="middle" fill="#A7F3D0" font-family="Noto Sans JP,sans-serif" font-size="8">7タスク</text>
+    <g font-family="Noto Sans JP,sans-serif" font-size="8.5">
+      <line x1="206" y1="502" x2="156" y2="548" stroke="#6EE7B7" stroke-width="0.7"/>
+      <rect x="28" y="532" width="132" height="22" rx="4" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="0.5"/>
+      <text x="94" y="547" text-anchor="middle" fill="#065F46">協力企業策定 C-1</text>
+      <line x1="206" y1="502" x2="156" y2="591" stroke="#6EE7B7" stroke-width="0.7"/>
+      <rect x="28" y="575" width="132" height="22" rx="4" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="0.5"/>
+      <text x="94" y="590" text-anchor="middle" fill="#065F46">監修許可・H3 C-2</text>
+      <line x1="206" y1="502" x2="156" y2="634" stroke="#6EE7B7" stroke-width="0.7"/>
+      <rect x="28" y="618" width="132" height="22" rx="4" fill="#F0FDF4" stroke="#A7F3D0" stroke-width="0.5"/>
+      <text x="94" y="633" text-anchor="middle" fill="#065F46">被リンク獲得 C-3 (DR調査必須)</text>
     </g>
 
-    <!-- ── Dブランチ：収益・計測設計 ── -->
-    <line x1="710" y1="366" x2="840" y2="130" stroke="#CBD5E1" stroke-width="1" fill="none"/>
-    <rect x="820" y="104" width="165" height="36" rx="6" fill="#534AB7"/>
-    <text x="902" y="120" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="700">D｜収益・計測設計</text>
-    <text x="902" y="134" text-anchor="middle" fill="#C4B5FD" font-family="Noto Sans JP,sans-serif" font-size="9">6タスク</text>
-    <!-- D子ノード -->
-    <g font-family="Noto Sans JP,sans-serif" font-size="9">
-      <line x1="985" y1="122" x2="1040" y2="65" stroke="#C4B5FD" stroke-width="0.7" fill="none"/>
-      <rect x="1035" y="49" width="120" height="24" rx="4" fill="#EEEDFE" stroke="#C4B5FD" stroke-width="0.5"/>
-      <text x="1095" y="65" text-anchor="middle" fill="#534AB7">成果報酬設計</text>
-      <text x="1095" y="75" text-anchor="middle" fill="#6B7280" font-size="8">D-1-1〜D-1-3</text>
-
-      <line x1="985" y1="122" x2="1040" y2="122" stroke="#C4B5FD" stroke-width="0.7" fill="none"/>
-      <rect x="1035" y="106" width="120" height="24" rx="4" fill="#EEEDFE" stroke="#C4B5FD" stroke-width="0.5"/>
-      <text x="1095" y="122" text-anchor="middle" fill="#534AB7">計測リンク設計</text>
-      <text x="1095" y="132" text-anchor="middle" fill="#6B7280" font-size="8">D-2-1〜D-2-3</text>
+    <!-- ══ D：収益・計測 ══ -->
+    <line x1="740" y1="372" x2="900" y2="138" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="876" y="112" width="172" height="36" rx="7" fill="#534AB7"/>
+    <text x="962" y="127" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="700">D｜収益・計測設計</text>
+    <text x="962" y="141" text-anchor="middle" fill="#C4B5FD" font-family="Noto Sans JP,sans-serif" font-size="8">6タスク</text>
+    <g font-family="Noto Sans JP,sans-serif" font-size="8.5">
+      <line x1="1048" y1="130" x2="1098" y2="68" stroke="#C4B5FD" stroke-width="0.7"/>
+      <rect x="1094" y="52" width="130" height="22" rx="4" fill="#EEEDFE" stroke="#C4B5FD" stroke-width="0.5"/>
+      <text x="1159" y="67" text-anchor="middle" fill="#534AB7">成果報酬設計 D-1</text>
+      <line x1="1048" y1="130" x2="1098" y2="118" stroke="#C4B5FD" stroke-width="0.7"/>
+      <rect x="1094" y="102" width="130" height="22" rx="4" fill="#EEEDFE" stroke="#C4B5FD" stroke-width="0.5"/>
+      <text x="1159" y="117" text-anchor="middle" fill="#534AB7">計測リンク設計 D-2</text>
     </g>
 
-    <!-- ── Eブランチ：計測環境 ── -->
-    <line x1="710" y1="358" x2="840" y2="280" stroke="#CBD5E1" stroke-width="1" fill="none"/>
-    <rect x="825" y="254" width="155" height="36" rx="6" fill="#166534"/>
-    <text x="902" y="270" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="700">E｜計測環境</text>
-    <text x="902" y="284" text-anchor="middle" fill="#86EFAC" font-family="Noto Sans JP,sans-serif" font-size="9">8タスク</text>
-    <!-- E子ノード -->
-    <g font-family="Noto Sans JP,sans-serif" font-size="9">
-      <line x1="980" y1="272" x2="1040" y2="216" stroke="#86EFAC" stroke-width="0.7" fill="none"/>
-      <rect x="1035" y="200" width="120" height="24" rx="4" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.5"/>
-      <text x="1095" y="216" text-anchor="middle" fill="#166534">ssGTM・タグ設置</text>
-      <text x="1095" y="226" text-anchor="middle" fill="#6B7280" font-size="8">E-1-1〜E-1-4</text>
-
-      <line x1="980" y1="272" x2="1040" y2="265" stroke="#86EFAC" stroke-width="0.7" fill="none"/>
-      <rect x="1035" y="249" width="120" height="24" rx="4" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.5"/>
-      <text x="1095" y="265" text-anchor="middle" fill="#166534">LINE連携設計</text>
-      <text x="1095" y="275" text-anchor="middle" fill="#6B7280" font-size="8">E-2-1〜E-2-2</text>
-
-      <line x1="980" y1="272" x2="1040" y2="314" stroke="#86EFAC" stroke-width="0.7" fill="none"/>
-      <rect x="1035" y="298" width="120" height="24" rx="4" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.5"/>
-      <text x="1095" y="314" text-anchor="middle" fill="#166534">LeadPlusOne連携</text>
-      <text x="1095" y="324" text-anchor="middle" fill="#6B7280" font-size="8">E-3-1〜E-3-2</text>
+    <!-- ══ E：計測環境 ══ -->
+    <line x1="740" y1="364" x2="900" y2="282" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="878" y="258" width="162" height="36" rx="7" fill="#166534"/>
+    <text x="959" y="273" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="700">E｜計測環境</text>
+    <text x="959" y="287" text-anchor="middle" fill="#86EFAC" font-family="Noto Sans JP,sans-serif" font-size="8">8タスク（1stParty中心）</text>
+    <g font-family="Noto Sans JP,sans-serif" font-size="8.5">
+      <line x1="1040" y1="276" x2="1090" y2="218" stroke="#86EFAC" stroke-width="0.7"/>
+      <rect x="1086" y="202" width="138" height="22" rx="4" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.5"/>
+      <text x="1155" y="217" text-anchor="middle" fill="#166534">ssGTM・IM-UID E-1</text>
+      <line x1="1040" y1="276" x2="1090" y2="261" stroke="#86EFAC" stroke-width="0.7"/>
+      <rect x="1086" y="245" width="138" height="22" rx="4" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.5"/>
+      <text x="1155" y="260" text-anchor="middle" fill="#166534">LINE連携設計 E-2</text>
+      <line x1="1040" y1="276" x2="1090" y2="304" stroke="#86EFAC" stroke-width="0.7"/>
+      <rect x="1086" y="288" width="138" height="22" rx="4" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.5"/>
+      <text x="1155" y="303" text-anchor="middle" fill="#166534">LeadPlusOne連携 E-3</text>
     </g>
 
-    <!-- ── Fブランチ：アドアフィ ── -->
-    <line x1="710" y1="380" x2="840" y2="490" stroke="#CBD5E1" stroke-width="1" fill="none"/>
-    <rect x="825" y="464" width="155" height="36" rx="6" fill="#993C1D"/>
-    <text x="902" y="480" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="700">F｜アドアフィ展開</text>
-    <text x="902" y="494" text-anchor="middle" fill="#FCA5A5" font-family="Noto Sans JP,sans-serif" font-size="9">4タスク</text>
-    <!-- F子ノード -->
-    <g font-family="Noto Sans JP,sans-serif" font-size="9">
-      <line x1="980" y1="482" x2="1040" y2="430" stroke="#FCA5A5" stroke-width="0.7" fill="none"/>
-      <rect x="1035" y="414" width="120" height="24" rx="4" fill="#FAECE7" stroke="#FCA5A5" stroke-width="0.5"/>
-      <text x="1095" y="430" text-anchor="middle" fill="#993C1D">設計方針確定</text>
-      <text x="1095" y="440" text-anchor="middle" fill="#6B7280" font-size="8">F-1-1・F-1-2</text>
-
-      <line x1="980" y1="482" x2="1040" y2="482" stroke="#FCA5A5" stroke-width="0.7" fill="none"/>
-      <rect x="1035" y="466" width="120" height="24" rx="4" fill="#FAECE7" stroke="#FCA5A5" stroke-width="0.5"/>
-      <text x="1095" y="482" text-anchor="middle" fill="#993C1D">広告・法務チェック</text>
-      <text x="1095" y="492" text-anchor="middle" fill="#6B7280" font-size="8">F-1-3・F-1-4</text>
+    <!-- ══ F：アドアフィ ══ -->
+    <line x1="740" y1="396" x2="900" y2="498" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="878" y="476" width="162" height="36" rx="7" fill="#9F3412"/>
+    <text x="959" y="491" text-anchor="middle" fill="white" font-family="Noto Sans JP,sans-serif" font-size="11" font-weight="700">F｜アドアフィ展開</text>
+    <text x="959" y="505" text-anchor="middle" fill="#FCA5A5" font-family="Noto Sans JP,sans-serif" font-size="8">4タスク（Phase 2〜）</text>
+    <g font-family="Noto Sans JP,sans-serif" font-size="8.5">
+      <line x1="1040" y1="494" x2="1090" y2="440" stroke="#FCA5A5" stroke-width="0.7"/>
+      <rect x="1086" y="424" width="138" height="22" rx="4" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="0.5"/>
+      <text x="1155" y="439" text-anchor="middle" fill="#9F3412">設計方針・掲載社合意 F-1</text>
+      <line x1="1040" y1="494" x2="1090" y2="494" stroke="#FCA5A5" stroke-width="0.7"/>
+      <rect x="1086" y="478" width="138" height="22" rx="4" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="0.5"/>
+      <text x="1155" y="493" text-anchor="middle" fill="#9F3412">広告・法務チェック F-2</text>
     </g>
 
-    <!-- ── 優先度・依存の説明注記 ── -->
-    <rect x="380" y="690" width="440" height="50" rx="8" fill="#F4F6FA" stroke="#E5E7EB" stroke-width="1"/>
-    <text x="600" y="710" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="10" fill="#6B7280">各ノードの詳細・優先度・依存タスクはWBSタブで確認できます</text>
-    <text x="600" y="728" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="9" fill="#9CA3AF">A→B→C（制作系）と D→E→F（技術系）が並行進行 ｜ A-2-3（ドメイン取得）が全体のブロッカー</text>
+    <!-- 注記 -->
+    <rect x="370" y="710" width="500" height="46" rx="8" fill="#F4F6FA" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="620" y="728" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="9.5" fill="#6B7280">各ノードの詳細・優先度・依存タスクはWBSタブで確認できます</text>
+    <text x="620" y="745" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-size="8.5" fill="#9CA3AF">A-2-3ドメイン取得が全体のブロッカー ｜ E（計測環境）は1st Partyデータ取得の技術基盤</text>
     </svg>
   </div>
 
-  <div class="section-title">進行の考え方：制作系と技術系の並行進行</div>
+  <div class="stitle">進行の考え方：制作系・技術系・データ系の並行進行</div>
   <div class="card-grid3">
     <div class="card">
-      <div class="card-header"><div class="card-dot" style="background:#1E3A5F"></div><div class="card-title">制作系（A→B→C）の流れ</div></div>
+      <div class="card-header"><div class="cdot" style="background:#1E3A5F"></div><div class="ctitle">制作系（A→B→C）の流れ</div></div>
       <ul class="card-body">
-        <li>A（調査・設計）が全体の上流。特にA-2-3ドメイン取得が全体のブロッカー</li>
-        <li>B（コンテンツ）はA-3-3 KW策定完了後に着手。薬機法体制を先に整備</li>
-        <li>C（掲載社獲得）はB-3のコンテンツ公開後。C-3被リンクは最後工程</li>
+        <li>A（調査・設計）が全体の上流。A-2-3ドメイン取得が全体のブロッカー</li>
+        <li>B（コンテンツ）はA-3-3 KW策定完了後。薬機法体制を先に整備</li>
+        <li>C（掲載社獲得）はBコンテンツ公開後。C-3被リンクは最後工程</li>
+        <li>A-3-4（0Party設問設計）はB制作と並行して実施</li>
       </ul>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-dot" style="background:#166534"></div><div class="card-title">技術系（D→E→F）の流れ</div></div>
+      <div class="card-header"><div class="cdot" style="background:#166534"></div><div class="ctitle">技術系（D→E→F）の流れ</div></div>
       <ul class="card-body">
-        <li>E-1-1 ssGTM構築が技術系のブロッカー。A-6-2 Cookie同意バナー完了後に着手</li>
-        <li>D（収益設計）はA-1-2競合調査完了後に並行して進められる</li>
-        <li>F（アドアフィ）はD-2とE完了後。Phase 2以降のタイミングが適切</li>
+        <li>E-1-1 ssGTM構築が技術系のブロッカー。A-6-2 Cookie同意後に着手</li>
+        <li>E-1-2 IM-UIDタグ設置 → 推定IDの取得開始（1st Partyの入口）</li>
+        <li>E-3（LeadPlusOne連携）がデータ統合の肝。要件定義を先に実施</li>
+        <li>F（アドアフィ）はD-2とE完了後。Phase 2のタイミングが適切</li>
       </ul>
     </div>
     <div class="card">
-      <div class="card-header"><div class="card-dot" style="background:#BA7517"></div><div class="card-title">経営判断が必要なタイミング</div></div>
+      <div class="card-header"><div class="cdot" style="background:#3730A3"></div><div class="ctitle">データ系（推定ID→0Party→確定ID）</div></div>
       <ul class="card-body">
-        <li>A-5-1/A-5-2：LPドメイン方針（顧客 vs 自社）→ Phase 0で確定必須</li>
-        <li>B-1-1：コンテンツ体制（人/AI/外注）→ 予算確定に直結</li>
-        <li>F-1-1：アドアフィ展開方針 → Phase 2移行のタイミングで判断</li>
+        <li>推定ID（IM-UID）：サイト公開と同時に取得開始。最もハードルが低い</li>
+        <li>0Party（診断）：PV1,000到達後。設問設計はPhase 0から並行して準備</li>
+        <li>確定ID（メール）：会員登録フロー整備後。LeadPlusOneへの連携が前提</li>
+        <li>3層が揃って初めて「ユーザーの声明＋行動」の完全プロファイルが完成</li>
       </ul>
     </div>
   </div>
+
+  <div id="comment-mindmap" class="comment-wrap"></div>
 </div>
 
-
-<!-- ══════════════════════════════════════════════
-     TAB 5: 追加検討事項
-══════════════════════════════════════════════ -->
+<!-- ════════ TAB 6: 追加検討事項 ════════ -->
 <div id="tab-feedback" class="panel">
+  <div class="stitle">追加相談・フィードバック（7項目）</div>
+  <div class="fb-grid">
 
-  <div class="section-title">追加相談・フィードバック（5項目）</div>
-  <div class="feedback-grid">
+    <div class="fb-card data-focus">
+      <div class="fb-theme">① YMYL領域における1st Party取得の意義と0Partyとの連携</div>
+      <div class="fb-result">🔑 最重要データ戦略</div>
+      <div class="fb-body">YMYL領域（クリニック・葬祭・建設）では第三者Cookie廃止後、<strong>ユーザーが同意した1st Partyデータだけが広告配信精度を担保できる唯一の資産</strong>になる。0Partyデータ（診断回答）が「ユーザーの声明（意図・予算・時期）」を明示し、1st Partyデータ（行動ログ・確定ID）が「ユーザーの行動」を記録する。この2つが統合されることで、LeadPlusOneは「誰に・何を・いつ送るか」を高精度で自動判定できる。特にYMYL領域は信頼を得たプラットフォームからのリターゲティングが非常に効果的。</div>
+      <div class="fb-action">📌 0Partyデータ先行取得 → 確定ID取得誘導（会員登録）→ LeadPlusOneでセグメント統合 の3段階を設計のコアに置く</div>
+    </div>
 
     <div class="fb-card">
-      <div class="fb-theme">① 比較コンテンツの完全自社ASP型＋アドアフィ運用</div>
+      <div class="fb-theme">② 比較コンテンツの完全自社ASP型＋アドアフィ運用</div>
       <div class="fb-result">✅ あり（段階的に）</div>
-      <div class="fb-body">医療・保険・不動産領域で既に確立された手法。注意点は2つ：①Google医療広告ガイドラインによる審査落ちリスク（誇大表現・比較広告に制約）。②立ち上げ初期はCVRが低く広告ROASが悪いため、<strong>SEOオーガニックが月間1万PVを超えてから</strong>広告を本格化するのが現実的。</div>
-      <div class="fb-action">📌 次のアクション：A-3でKW策定完了後に広告アカウント構造設計・除外KWリスト作成・薬機法チェック体制整備をWBSに追加（F項目として管理）</div>
+      <div class="fb-body">既に医療・保険・不動産領域で確立された手法。注意点：①Google医療広告ガイドラインによる審査落ちリスク。②立ち上げ初期はROASが悪い。<strong>SEOオーガニックが月間1万PVを超えてから広告を本格化</strong>するのが現実的。1st Partyデータが蓄積した後は、確定IDベースのLookalike配信で広告効率が大幅に改善する。</div>
+      <div class="fb-action">📌 A-3 KW策定完了後に広告アカウント設計・薬機法チェック体制整備（Fタスクとして管理）</div>
     </div>
 
     <div class="fb-card">
-      <div class="fb-theme">② DB型サイトのサーバー環境（スクラッチ開発は必要か）</div>
+      <div class="fb-theme">③ DB型サイトのサーバー環境（スクラッチ開発は必要か）</div>
       <div class="fb-result">✅ スクラッチ不要</div>
-      <div class="fb-body">Phase 1は<strong>WordPress（10Web）＋プラグイン構成</strong>が現実解。掲載社DB管理：ACF Pro＋カスタム投稿タイプ、検索フィルター：FacetWP、サーバー：WP Engine＋Cloudflare。10WebはリセラーAPI公式提供（原価¥525/月・粗利97%）。スクラッチが必要になるのは会員マイページ・予約管理等の高度機能のみ（Phase 2以降）。</div>
-      <div class="fb-action">📌 次のアクション：技術スタック確定後に10Webリセラー契約手続きへ</div>
+      <div class="fb-body">Phase 1は<strong>WordPress（10Web）＋プラグイン構成</strong>が現実解。CMS：10Web（原価¥525/月・粗利97%）、掲載社DB管理：ACF Pro＋カスタム投稿、検索フィルター：FacetWP、サーバー：WP Engine＋Cloudflare Workers（ssGTM）、診断フォーム：Gravity Forms→LeadPlusOne API連携。スクラッチは会員マイページ等の高度機能のみ（Phase 2以降）。</div>
+      <div class="fb-action">📌 技術スタック確定後に10Webリセラー契約手続きへ</div>
     </div>
 
     <div class="fb-card">
-      <div class="fb-theme">③ 薬事法・LPの法務チェックの一般的な方法</div>
+      <div class="fb-theme">④ 薬事法・LPの法務チェックの一般的な方法</div>
       <div class="fb-result">✅ 3パターンあり</div>
-      <div class="fb-body">規制3層：薬機法（誇大表現NG）・医療広告GL（比較・体験談NG）・景品表示法（根拠なし最安値NG）。対応パターン：<strong>A：外部コンサル（1記事3〜5万円）</strong> / <strong>B：チェックリスト内製化（外注10〜20万円で作成）</strong> / <strong>C：LeadPlusOne校正AI＋人間ダブルチェック</strong>。推奨：Phase 0でAを実施しテンプレ作成→Phase 1以降BまたはCへ移行。</div>
-      <div class="fb-action">📌 次のアクション：外部薬機法コンサルへRFP送付（薬事法ドットコム等）。LeadPlusOneの校正機能を薬機法特化プロンプトで強化を並行検討</div>
+      <div class="fb-body">規制3層：薬機法（誇大表現NG）・医療広告GL（比較・体験談NG）・景品表示法（根拠なし最安値NG）。対応：<strong>A：外部コンサル（1記事3〜5万円）</strong> / <strong>B：チェックリスト内製化（外注10〜20万円で作成）</strong> / <strong>C：LeadPlusOne校正AI＋人間ダブルチェック</strong>。推奨：Phase 0でAを実施しテンプレ作成→Phase 1以降BまたはCへ移行。</div>
+      <div class="fb-action">📌 外部薬機法コンサルへRFP送付。LeadPlusOneの校正機能を薬機法特化プロンプトで強化を並行検討</div>
     </div>
 
     <div class="fb-card">
-      <div class="fb-theme">④ 監修依頼をきっかけに「監修サービス」を立ち上げるのはありか</div>
+      <div class="fb-theme">⑤ 監修依頼をきっかけに「監修サービス」を立ち上げるのはありか</div>
       <div class="fb-result">✅ 中長期ではあり</div>
-      <div class="fb-body">監修者ネットワークは競合模倣不可能な堀になる。収益化パターン：掲載社から監修料（月額固定 or 記事単価）を取る形 or 中間PF型。ただし<strong>Phase 0〜1の立ち上げ期に独立事業として走らせるとDBサイト構築が遅れる</strong>リスクがある。</div>
-      <div class="fb-action">📌 次のアクション：Phase 1のモニター協力を通じて監修ネットワークを自然構築→Phase 3以降にサービス化。現時点はC-2（監修許可取得）をWBSで管理するに留める</div>
+      <div class="fb-body">監修者ネットワークは競合模倣不可能な堀になる。収益化パターン：掲載社から監修料（月額固定 or 記事単価）を取る形 or 中間PF型。ただし<strong>Phase 0〜1の立ち上げ期に独立事業化するとDBサイト構築が遅れる</strong>リスクがある。</div>
+      <div class="fb-action">📌 Phase 1のモニター協力で監修ネットワークを自然構築→Phase 3以降にサービス化。現時点はC-2（監修許可）のみ管理</div>
     </div>
 
     <div class="fb-card">
-      <div class="fb-theme">⑤ LINE連携の主流はLP内からか。普及率は</div>
+      <div class="fb-theme">⑥ LINE連携の主流はLP内からか。普及率は</div>
       <div class="fb-result">✅ LP内設置が主流</div>
-      <div class="fb-body">「LINEで友達追加」ボタンは<strong>送客先LP内に設置するパターンが最多</strong>。DBサイト側には「メディア公式LINE」として問い合わせ受付・診断結果通知でも活用可。普及率：クリニック（美容・歯科）<strong>70〜80%</strong>、葬祭・建築<strong>30〜50%</strong>（2024〜2025年）。建設・葬祭の低普及率が差別化ポイントになる。</div>
-      <div class="fb-action">📌 次のアクション：E-2（LINE連携ツール選定）を最優先でWBSに追加済み。Lステップ or Messaging API直接実装の工数・費用比較表を作成</div>
+      <div class="fb-body">「LINEで友達追加」ボタンは<strong>送客先LP内に設置するパターンが最多</strong>。DBサイト側には「メディア公式LINE」として問い合わせ受付・診断結果通知でも活用可。普及率：クリニック（美容・歯科）<strong>70〜80%</strong>、葬祭・建築<strong>30〜50%</strong>（2024〜2025年）。LINE友達追加イベントをLeadPlusOneに連携することで1st Partyデータの一部として取り込める。</div>
+      <div class="fb-action">📌 E-2（LINE連携ツール選定）を最優先で実施。Lステップ or Messaging API直接実装の工数・費用比較表を作成</div>
     </div>
 
     <div class="fb-card" style="border-top:3px solid var(--accent)">
-      <div class="fb-theme">⑥ LP内計測リンク×アドアフィ運用（追加壁打ち）</div>
+      <div class="fb-theme">⑦ LP内計測リンク×アドアフィ運用（追加壁打ち）</div>
       <div class="fb-result">✅ あり。3点の注意</div>
-      <div class="fb-body"><strong>メリット：</strong>外部ASP手数料（10〜20%）不要・CVRデータを自社蓄積・LeadPlusOneへの直接連携が可能。<strong>注意①：</strong>Google広告ポリシー（リダイレクト問題→ssGTM経由で解決）。<strong>注意②：</strong>成果定義を契約書に明記（「リードプラスが計測するデータを成果の基準とする」）。<strong>注意③：</strong>クリニック向けLP表現の薬機法リスクはリードプラス側の責任になる点を意識。</div>
-      <div class="fb-action">📌 推奨順序：オーガニック（SEO）での計測から開始→CVRデータ蓄積→Phase 2でリスティング広告を乗せてアドアフィに発展</div>
+      <div class="fb-body"><strong>メリット：</strong>外部ASP手数料（10〜20%）不要・CVRデータと1st Partyデータを自社蓄積・LeadPlusOneへの直接連携が可能。<strong>注意①：</strong>Googleポリシー（リダイレクト問題→ssGTM経由で解決）。<strong>注意②：</strong>成果定義を契約書に明記。<strong>注意③：</strong>クリニック向けLP表現の薬機法リスクはリードプラス側の責任。1st Partyデータが蓄積した後は確定IDのLookalike配信で広告効率が大幅に向上する。</div>
+      <div class="fb-action">📌 推奨順序：オーガニック計測から開始→CVRデータ＋1st Partyデータ蓄積→Phase 2でリスティング広告を乗せてアドアフィに発展</div>
     </div>
 
   </div>
+
+  <div id="comment-feedback" class="comment-wrap"></div>
 </div>
 
 
+<!-- ════════ COMMENT SYSTEM JS + WBS DATA ════════ -->
 <script>
-// ── タブ切り替え ──────────────────────────────
+/* ── タブ切り替え ── */
 function switchTab(id, btn) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -974,130 +752,239 @@ function switchTab(id, btn) {
   btn.classList.add('active');
 }
 
-// ── WBSデータ ────────────────────────────────
+/* ── コメントシステム ── */
+const COMMENT_TABS = [
+  {id:'overview', label:'戦略サマリー'},
+  {id:'data',     label:'データ戦略'},
+  {id:'exec',     label:'経営層向けテキスト'},
+  {id:'wbs',      label:'WBSタスク一覧'},
+  {id:'mindmap',  label:'マインドマップ'},
+  {id:'feedback', label:'追加検討事項'},
+];
+const AVATAR_COLORS = ['#1E5FA8','#0D9488','#534AB7','#F5821E','#166534','#9F3412','#B45309','#3730A3'];
+const STORAGE_KEY = 'marutto_comments_v2';
+
+function loadComments() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+}
+function saveComments(arr) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+}
+function avatarColor(name) {
+  let h = 0; for (let c of name) h = (h * 31 + c.charCodeAt(0)) % AVATAR_COLORS.length;
+  return AVATAR_COLORS[h];
+}
+function formatDate(ts) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+function renderCommentPanel(tabId) {
+  const wrap = document.getElementById('comment-' + tabId);
+  if (!wrap) return;
+  const all = loadComments();
+  const mine = all.filter(c => c.tabId === tabId);
+
+  wrap.innerHTML = `
+  <div class="comment-panel">
+    <div class="comment-panel-header">
+      <div class="comment-panel-title">
+        💬 コメント・フィードバック
+        <span class="comment-count-badge" id="cbadge-${tabId}">${mine.length}</span>
+      </div>
+      <div class="comment-github-hint">
+        📌 コメントはこのブラウザのみに保存されます（localStorage）
+      </div>
+    </div>
+    <div class="comment-body">
+      <div class="comment-notice">
+        ℹ️ コメントはブラウザのローカルストレージに保存されます。<strong>GitHub Pages でホスト後に Utterances を設定</strong>すると、GitHub Issues を通じてチームで共有できます。
+        設定方法：<a href="https://utteranc.es" target="_blank">utteranc.es</a> でリポジトリを指定してスクリプトタグを追加するだけです。
+      </div>
+      <div class="comment-form">
+        <div class="comment-name-row">
+          <input class="comment-input" id="cname-${tabId}" placeholder="お名前（役職等）" />
+          <select class="comment-input" id="ctype-${tabId}">
+            <option value="質問">❓ 質問</option>
+            <option value="承認">✅ 承認・同意</option>
+            <option value="要検討">🔴 要検討</option>
+            <option value="提案">💡 提案・改善案</option>
+            <option value="確認">📋 確認事項</option>
+          </select>
+        </div>
+        <textarea class="comment-textarea" id="ctext-${tabId}" placeholder="コメントを入力してください..."></textarea>
+        <div class="comment-row2">
+          <div class="comment-tab-label">対象タブ：<strong>${COMMENT_TABS.find(t=>t.id===tabId)?.label||tabId}</strong></div>
+          <button class="comment-submit" onclick="submitComment('${tabId}')">送信</button>
+        </div>
+      </div>
+      <div class="comment-list" id="clist-${tabId}">
+        ${mine.length === 0 ? '<div class="comment-empty">まだコメントはありません。最初のコメントを追加してください。</div>' : mine.map(c => commentHTML(c)).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function commentHTML(c) {
+  const initials = c.name ? c.name.slice(0,2) : '?';
+  const col = avatarColor(c.name || '?');
+  const typeColors = {'質問':'#3730A3','承認':'#166534','要検討':'#9F3412','提案':'#B45309','確認':'#0D9488'};
+  const typeColor = typeColors[c.type] || '#6B7280';
+  return `
+  <div class="comment-item" id="ci-${c.id}">
+    <div class="comment-item-header">
+      <div class="comment-avatar" style="background:${col}">${initials}</div>
+      <div>
+        <div class="comment-author">${c.name || '匿名'}
+          <span class="comment-tab-tag" style="color:${typeColor};background:${typeColor}18">${c.type||''}</span>
+        </div>
+        <div class="comment-meta">${formatDate(c.ts)} · ${c.tabLabel}</div>
+      </div>
+    </div>
+    <div class="comment-text">${c.text.replace(/\n/g,'<br>')}</div>
+    <button class="comment-delete" onclick="deleteComment('${c.id}','${c.tabId}')" title="削除">✕</button>
+  </div>`;
+}
+
+function submitComment(tabId) {
+  const name = (document.getElementById('cname-'+tabId)?.value||'').trim();
+  const text = (document.getElementById('ctext-'+tabId)?.value||'').trim();
+  const type = document.getElementById('ctype-'+tabId)?.value || '質問';
+  if (!text) { alert('コメントを入力してください'); return; }
+  const all = loadComments();
+  const c = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+    tabId, tabLabel: COMMENT_TABS.find(t=>t.id===tabId)?.label||tabId,
+    name: name||'匿名', type, text, ts: Date.now()
+  };
+  all.push(c);
+  saveComments(all);
+  document.getElementById('ctext-'+tabId).value = '';
+  renderCommentPanel(tabId);
+}
+
+function deleteComment(id, tabId) {
+  if (!confirm('このコメントを削除しますか？')) return;
+  const all = loadComments().filter(c => c.id !== id);
+  saveComments(all);
+  renderCommentPanel(tabId);
+}
+
+/* ── WBSデータ ── */
+const PRIO_S = {
+  '最高':{bg:'#FECACA',color:'#991B1B'},
+  '高':{bg:'#FEF3C7',color:'#92400E'},
+  '中':{bg:'#DCFCE7',color:'#065F46'},
+};
+const FIRST_PARTY_TASKS = ['A-3-4','A-5-2','A-6-1','A-6-2','B-2-1','B-2-2','E-1-1','E-1-2','E-1-3','E-1-4','E-2-1','E-2-2','E-3-1','E-3-2'];
+
 const WBS_DATA = [
-  { cat:"A｜調査・設計", color:"#1E3A5F",
-    tasks:[
-      {id:"A-1-1",mid:"競合・市場調査",task:"主要DB型サイトの一覧化（20サイト以上）",bg:"価格.com/ゼクシィ/スーモ等を業種別に列挙。構造調査の対象母集団を確定させる。",prio:"最高",dep:"-",days:2},
-      {id:"A-1-2",mid:"競合・市場調査",task:"競合サイトの収益モデル・掲載社契約形態の調査",bg:"各サイトの収益構造（掲載料/成果報酬/純広告）と掲載社契約条件を調査。成果報酬単価設計の根拠データにする。",prio:"最高",dep:"A-1-1",days:3},
-      {id:"A-1-3",mid:"競合・市場調査",task:"競合サイトのUI・UX構造分析（一覧・詳細・診断ページ）",bg:"ユーザーの離脱箇所をSimilarWeb等で推定しワイヤー設計の参考にする。",prio:"高",dep:"A-1-1",days:2},
-      {id:"A-2-1",mid:"ブランド・ドメイン",task:"メディアのブランドネーミング候補出し（5案以上）",bg:"ドメイン取得後の変更は事実上不可。SEO上も意味を持てる名前を複数案出して絞り込む。",prio:"最高",dep:"A-1-1",days:1},
-      {id:"A-2-2",mid:"ブランド・ドメイン",task:"ブランドネーム最終決定（商標簡易調査＋社内レビュー）",bg:"J-PlatPatで商標調査＋ドメイン取得可否確認後、社内レビューで1案に絞る。",prio:"最高",dep:"A-2-1",days:1},
-      {id:"A-2-3",mid:"ブランド・ドメイン",task:"ドメイン取得（.jp / .com 両方）",bg:".comは.jpへ301リダイレクト。SEO評価を.jpに集約。全体のブロッカータスク。",prio:"最高",dep:"A-2-2",days:0.5},
-      {id:"A-3-1",mid:"SERPs・KW調査",task:"業種別ビッグKWのSERPs調査（3業種×5KW）",bg:"GoogleのSERPを確認。強調スニペット・AIO表示有無を整理。ChatGPT/Perplexityでも調査しAIO対策を確認。",prio:"最高",dep:"A-2-3",days:2},
-      {id:"A-3-2",mid:"SERPs・KW調査",task:"クエリタイプ分類（Do/Know/Buy）と対応ページ設計",bg:"KWごとにDo/Know/Buyを分類し、どのクエリに何のページを当てるか設計。KW選定前に必ず実施。",prio:"最高",dep:"A-3-1",days:2},
-      {id:"A-3-3",mid:"SERPs・KW調査",task:"業種別コンテンツKW選定（3業種×20〜30KW）",bg:"検索Vol・KD・クエリタイプを踏まえ先行制作10本分のKWを確定。長尾KW優先。",prio:"最高",dep:"A-3-2",days:2},
-      {id:"A-3-4",mid:"SERPs・KW調査",task:"0Party診断コンテンツの設問設計（業種別）",bg:"3〜5問で悩み・予算・希望時期を収集できる最小設問セット。LeadPlusOneのCRMセグメント精度に直結。",prio:"高",dep:"A-3-3",days:2},
-      {id:"A-4-1",mid:"サイト設計",task:"DBサイトのワイヤーフレーム作成（TOPページ）",bg:"TOP→業種一覧→詳細→診断→LP遷移の全体フローをFigmaで設計。PC/SP両レイアウト。",prio:"最高",dep:"A-3-3",days:3},
-      {id:"A-4-2",mid:"サイト設計",task:"DBサイトのワイヤーフレーム作成（業種別一覧・詳細ページ）",bg:"掲載社一覧ページ（フィルター付き）と詳細ページを設計。FacetWP使用を前提としたUI。",prio:"最高",dep:"A-4-1",days:2},
-      {id:"A-4-3",mid:"サイト設計",task:"診断ページ・診断結果ページのワイヤーフレーム作成",bg:"設問→回答→結果表示→会員登録誘導の流れを設計。結果ページに掲載社レコメンドCTAを設置。",prio:"高",dep:"A-3-4,A-4-2",days:2},
-      {id:"A-5-1",mid:"LP設計・ドメイン方針",task:"顧客ドメインへの自社制作LP設置の可否確認",bg:"顧客サーバー環境・CMS制約・FTP権限の有無が論点。顧客ドメインはSEO資産が顧客に残るリスクあり。",prio:"最高",dep:"A-2-3",days:1},
-      {id:"A-5-2",mid:"LP設計・ドメイン方針",task:"LP専用ドメイン vs DBサイトのサブディレクトリの意思決定",bg:"推奨：DBサイトのサブディレクトリ設置。管理一元化とドメインパワー集約が両立できる。",prio:"最高",dep:"A-5-1",days:1},
-      {id:"A-5-3",mid:"LP設計・ドメイン方針",task:"送客先LPのテンプレート仕様書作成（業種別）",bg:"業種ごとに必要なLP要素（FV・CV導線・料金・口コミ・地図）を定義。A-4-1と並行して実施。",prio:"高",dep:"A-5-2,A-4-1",days:2},
-      {id:"A-6-1",mid:"法務・ポリシー",task:"プライバシーポリシー・利用規約の作成",bg:"Cookie同意なしに計測タグを動かすと個人情報保護法違反のリスク。弁護士または法務チェックサービスで確認。",prio:"最高",dep:"A-2-3",days:2},
-      {id:"A-6-2",mid:"法務・ポリシー",task:"Cookie同意バナーの実装",bg:"GDPR・電気通信事業法対応のCookie同意バナーを全ページに設置。ssGTM連携を前提とした設計に。",prio:"最高",dep:"A-6-1",days:1},
-    ]
-  },
-  { cat:"B｜コンテンツ", color:"#1E5FA8",
-    tasks:[
-      {id:"B-1-1",mid:"制作体制",task:"コンテンツ制作体制の決定（人 vs AI vs ハイブリッド）",bg:"YMYL領域（クリニック）は「ディレクター＋外注ライター＋AI薬機法チェック」のハイブリッドを推奨。建設・葬祭はAI生成＋社内編集でコスト削減可能。",prio:"最高",dep:"A-3-3",days:1},
-      {id:"B-1-2",mid:"制作体制",task:"外注ライターの選定・契約（YMYL対応可）",bg:"医療・葬祭・建設に知見のあるYMYL対応ライターをクラウドワークス等で選定。記事単価1.5〜3万円が相場。",prio:"高",dep:"B-1-1",days:3},
-      {id:"B-1-3",mid:"制作体制",task:"コンテンツ制作マニュアル・テンプレート作成",bg:"ライター（人・AI問わず）が一定品質で記事を書けるよう構成テンプレ・禁止表現リスト・データソースをマニュアル化。",prio:"高",dep:"B-1-1",days:2},
-      {id:"B-2-1",mid:"薬機法チェック",task:"外部薬機法コンサルへのチェック依頼（初回テンプレ作成）",bg:"クリニック向けコンテンツ・LPの禁止表現リストとチェックリストを外部コンサルに作成依頼。費用目安：10〜20万円。",prio:"最高",dep:"B-1-3",days:5},
-      {id:"B-2-2",mid:"薬機法チェック",task:"LeadPlusOne記事校正機能の薬機法特化プロンプト設計",bg:"既存「記事の校正」機能に薬機法・医療広告GL観点のチェックプロンプトを追加。「効果確実」「No.1」「治る」等を検出。",prio:"高",dep:"B-2-1",days:3},
-      {id:"B-3-1",mid:"先行コンテンツ",task:"業種別先行コンテンツの本数・KW確定",bg:"クリニック3本・冠婚葬祭3本・建設水道4本の計10本。SEOインデックス化を早めるため公開前から制作開始。",prio:"高",dep:"A-3-3,B-1-1",days:1},
-      {id:"B-3-2",mid:"先行コンテンツ",task:"記事構成案の作成（10本分）",bg:"H1/H2/H3の構成案を作成。H3の掲載社パートはプレースホルダーとして先に設計。Claudeを活用してスピードアップ可。",prio:"高",dep:"B-3-1",days:3},
-      {id:"B-3-3",mid:"先行コンテンツ",task:"記事本文のライティング・編集・CMS入稿（10本）",bg:"薬機法チェック（B-2-1）完了後に最終編集してCMS入稿。1本あたり3,000字以上。B-1-1で決定した体制に従い実施。",prio:"高",dep:"B-3-2,B-2-1,C-2-1",days:10},
-      {id:"B-3-4",mid:"先行コンテンツ",task:"内部リンク設計・CTA配置の確認",bg:"各記事の内部リンクとCTAボタンの配置を確認。診断コンテンツへの誘導が抜けていないかをチェック。",prio:"高",dep:"B-3-3",days:1},
-    ]
-  },
-  { cat:"C｜掲載社獲得", color:"#0D9488",
-    tasks:[
-      {id:"C-1-1",mid:"協力企業策定",task:"テストマーケ協力企業の選定基準策定",bg:"「広告運用受注済み」「デジタルに前向き」「業種の多様性（3業種カバー）」を基準として明文化。",prio:"高",dep:"A-5-3",days:1},
-      {id:"C-1-2",mid:"協力企業策定",task:"テストマーケ協力企業3〜5社のリストアップ",bg:"長田広告の既存顧客リストから選定基準に合う企業を3〜5社抽出。業種の多様性を確保。",prio:"最高",dep:"C-1-1",days:2},
-      {id:"C-1-3",mid:"協力企業策定",task:"テストマーケ提案・2択オファーの実施（無償 or 成果報酬）",bg:"「無償モニター」「成果報酬型」の2択で提案。リスクゼロの設計で合意率を最大化する。",prio:"最高",dep:"C-1-2",days:5},
-      {id:"C-2-1",mid:"監修許可・H3",task:"H3監修パートの許可取得と情報ヒアリングシートの準備",bg:"実績・症例・料金・口コミ・顔写真・資格の提供許可と監修クレジット表記への同意を取る。",prio:"高",dep:"C-1-3",days:1},
-      {id:"C-2-2",mid:"監修許可・H3",task:"掲載社からの情報回収・H3パートへの入稿と最終確認",bg:"収集した情報をH3監修パートに入稿。監修者クレジット（名前・資格・院名）を明示し掲載社の最終確認を得る。",prio:"高",dep:"C-2-1,B-3-2",days:5},
-      {id:"C-3-1",mid:"被リンク獲得",task:"被リンク候補企業のドメインパワー（DR値）調査",bg:"相手先サイトのDR値（ahrefs）を調査。DR30未満はSEO効果が低くスパム判定リスクもあるため選別が必要。",prio:"高",dep:"C-1-3",days:2},
-      {id:"C-3-2",mid:"被リンク獲得",task:"被リンク設置テンプレート（CTA文言・バナー）の作成",bg:"掲載社のサイトに設置するCTAボタンの文言・デザイン・URLを統一テンプレ化。掲載社の負担を減らし設置率を上げる。",prio:"中",dep:"C-3-1",days:1},
-      {id:"C-3-3",mid:"被リンク獲得",task:"被リンク設置依頼・設置確認（DR30以上対象）",bg:"DR30以上の掲載社に依頼し、GA4またはahrefsでリンクが正しく通っているか確認。コンテンツ公開後の後工程。",prio:"中",dep:"C-3-2,B-3-3,C-2-2",days:3},
-    ]
-  },
-  { cat:"D｜収益・計測設計", color:"#534AB7",
-    tasks:[
-      {id:"D-1-1",mid:"成果報酬設計",task:"業種別平均客単価・相場単価の調査",bg:"クリニック（初診2〜10万円）・冠婚葬祭（150〜200万円）・建設水道（5〜50万円）の相場を調査し成果報酬設定の根拠にする。",prio:"高",dep:"A-1-2",days:2},
-      {id:"D-1-2",mid:"成果報酬設計",task:"成果報酬の単価設計・成果定義の確定",bg:"初期は業種一律（クリニック3,000〜5,000円/件、冠婚葬祭10,000円/件）でシンプルに運用。成果定義：フォーム送信 or 電話着信 or 来院確認。",prio:"高",dep:"D-1-1",days:2},
-      {id:"D-1-3",mid:"成果報酬設計",task:"成果報酬契約書・掲載規約の作成",bg:"成果の定義・不正送客の除外条件・支払いサイクルを明文化。弁護士チェックを経た規約テンプレートを用意。費用目安：5〜10万円。",prio:"高",dep:"D-1-2",days:3},
-      {id:"D-2-1",mid:"計測リンク設計",task:"UTMパラメータ命名規則の設計",bg:"utm_source/medium/campaign/contentの命名規則を社内で統一。スプレッドシートで計測リンク生成表を作成し全員で共有。",prio:"高",dep:"E-1-1",days:1},
-      {id:"D-2-2",mid:"計測リンク設計",task:"計測リンク生成ツールの内製設計",bg:"LP内に埋め込む計測リンクを生成するツールを設計。将来的にLeadPlusOneへの組み込みを見据えた要件定義も含める。",prio:"高",dep:"D-2-1",days:2},
-      {id:"D-2-3",mid:"計測リンク設計",task:"計測リンクの動作テスト（GA4・LeadPlusOne連携確認）",bg:"計測リンク経由でLP→CVした場合にGA4とLeadPlusOneの両方にデータが正しく到達するか確認。ssGTM経由の挙動もテスト。",prio:"高",dep:"D-2-2,E-1-3",days:2},
-    ]
-  },
-  { cat:"E｜計測環境", color:"#166534",
-    tasks:[
-      {id:"E-1-1",mid:"ssGTM・タグ設置",task:"ssGTM環境の構築（Cloudflare Workers or GCP）",bg:"iOS等Cookie制限環境でも計測が落ちないよう、ssGTMをCloudflare Workers上に構築。サイト公開前に必ず完了。",prio:"最高",dep:"A-6-2",days:3},
-      {id:"E-1-2",mid:"ssGTM・タグ設置",task:"IM-UIDタグの全ページ設置とデータ確認",bg:"ssGTM経由でIM-UIDタグを全ページに設置。iOSユーザーでも推定IDが取得できているかをテスト環境で確認後に本番展開。",prio:"最高",dep:"E-1-1",days:1},
-      {id:"E-1-3",mid:"ssGTM・タグ設置",task:"GA4コンバージョンイベントの設定（全CV地点）",bg:"問い合わせフォーム・電話・予約完了・診断フォームをCV設定。リスティング広告のスマートビディングに必須。公開と同時に完了。",prio:"最高",dep:"E-1-1",days:1},
-      {id:"E-1-4",mid:"ssGTM・タグ設置",task:"Meta広告CAPIの設定",bg:"Meta広告のConversions APIをssGTM経由で設定。Cookie制限下でのCV計測精度を強化。LP→フォーム送信イベントをCAPI経由でMetaに送信。",prio:"高",dep:"E-1-1",days:2},
-      {id:"E-2-1",mid:"LINE連携",task:"LINE連携方式の選定（内製API vs Lステップ等）",bg:"内製（Messaging API→Webhook→LeadPlusOne）：工数大・自由度高。外部ツール（Lステップ等）：ノーコード・月額コスト発生。工数・費用・親和性を比較選定。",prio:"高",dep:"A-6-1",days:2},
-      {id:"E-2-2",mid:"LINE連携",task:"LINE友達追加ボタンのLP内設置とトラッキング設定",bg:"各掲載社LPのCVエリアに「LINEで問い合わせ」ボタンを設置。友達追加イベントをGA4とLeadPlusOneの両方に連携。",prio:"高",dep:"E-2-1,A-5-3",days:2},
-      {id:"E-3-1",mid:"LeadPlusOne連携",task:"LeadPlusOne連携の要件定義（データ設計）",bg:"①IM-UID行動ログ ②0Party診断回答 ③GA4コンバージョンデータ ④LINE友達追加イベントの4種のデータ構造とカスタムフィールドへの格納方法を設計。",prio:"最高",dep:"E-1-3,E-2-2",days:2},
-      {id:"E-3-2",mid:"LeadPlusOne連携",task:"LeadPlusOne連携の実装・テスト",bg:"要件定義を基にAPI連携を実装。0Party診断回答がLeadPlusOneのカスタムフィールドに格納されるか、LINEがセグメントに反映されるかを確認。",prio:"高",dep:"E-3-1",days:5},
-    ]
-  },
-  { cat:"F｜アドアフィ展開", color:"#993C1D",
-    tasks:[
-      {id:"F-1-1",mid:"アドアフィ設計",task:"LP内アドアフィ用計測リンクの設計方針確定",bg:"LP内に内製計測リンクを仕込んでアドアフィ運用する方針を確定。外部ASP手数料（10〜20%）を削減しCVRデータを自社蓄積。Google広告はssGTM経由でリダイレクトを非表示に。Phase 2以降のタイミングで実施。",prio:"高",dep:"D-2-2",days:1},
-      {id:"F-1-2",mid:"アドアフィ設計",task:"掲載社との計測リンク利用・報酬支払いの合意",bg:"「リードプラスが計測するデータを成果の基準とする」という条項を契約書（D-1-3）に明記し掲載社の合意を得る。",prio:"高",dep:"D-1-3,F-1-1",days:2},
-      {id:"F-1-3",mid:"アドアフィ設計",task:"リスティング広告アカウント構造設計（業種×エリア×施術）",bg:"除外KWリスト・マッチタイプ設計・LP品質スコア改善計画を含める。薬機法チェックが完了したLPのみ広告配信対象とする。",prio:"中",dep:"F-1-2,B-2-1",days:3},
-      {id:"F-1-4",mid:"アドアフィ設計",task:"広告クリエイティブの薬機法・Googleポリシーチェック",bg:"広告文・LP表現がGoogleの医療広告ポリシーと薬機法の両方に適合しているかを確認。審査落ちリスクを事前に排除。",prio:"高",dep:"F-1-3,B-2-2",days:2},
-    ]
-  },
+  { cat:'A｜調査・設計', color:'#1E3A5F', tasks:[
+    {id:'A-1-1',mid:'競合・市場調査',task:'主要DB型サイトの一覧化（20サイト以上）',bg:'価格.com/ゼクシィ/スーモ等を業種別に列挙。構造調査の対象母集団を確定させる。ahrefs SimilarWebでトラフィック規模も同時取得。',prio:'最高',dep:'-',days:2},
+    {id:'A-1-2',mid:'競合・市場調査',task:'競合サイトの収益モデル・掲載社契約形態の調査',bg:'各サイトの収益構造（掲載料/成果報酬/純広告）と掲載社の契約条件を調査。自社の成果報酬単価設計の根拠データにする。',prio:'最高',dep:'A-1-1',days:3},
+    {id:'A-1-3',mid:'競合・市場調査',task:'競合サイトのUI・UX構造分析（一覧・詳細・診断ページ）',bg:'ユーザーの離脱箇所をSimilarWeb等で推定しワイヤー設計の参考にする。FigJamにスクショ貼付けで共有。',prio:'高',dep:'A-1-1',days:2},
+    {id:'A-2-1',mid:'ブランド・ドメイン',task:'メディアのブランドネーミング候補出し（5案以上）',bg:'ドメイン取得後の変更は事実上不可。SEO上も意味を持てる名前を複数案出して絞り込む。J-PlatPatで商標簡易調査。',prio:'最高',dep:'A-1-1',days:1},
+    {id:'A-2-2',mid:'ブランド・ドメイン',task:'ブランドネーム最終決定（商標簡易調査＋社内レビュー）',bg:'商標調査＋ドメイン取得可否確認後、社内レビューで1案に絞る。全体のブロッカーの直前タスク。',prio:'最高',dep:'A-2-1',days:1},
+    {id:'A-2-3',mid:'ブランド・ドメイン',task:'ドメイン取得（.jp / .com 両方）',bg:'.comは.jpへ301リダイレクト。SEO評価を.jpに集約。全体ブロッカータスク。お名前.com or ムームードメイン。',prio:'最高',dep:'A-2-2',days:0.5},
+    {id:'A-3-1',mid:'SERPs・KW調査',task:'業種別ビッグKWのSERPs調査（3業種×5KW）',bg:'GoogleのSERPを確認。強調スニペット・AIO表示有無を整理。ChatGPT/Perplexityでも調査しAIO対策を確認。',prio:'最高',dep:'A-2-3',days:2},
+    {id:'A-3-2',mid:'SERPs・KW調査',task:'クエリタイプ分類（Do/Know/Buy）と対応ページ設計',bg:'KWごとにDo/Know/Buyを分類し、どのクエリに何のページを当てるか設計する。KW選定前に必ず実施。',prio:'最高',dep:'A-3-1',days:2},
+    {id:'A-3-3',mid:'SERPs・KW調査',task:'業種別コンテンツKW選定（3業種×20〜30KW）',bg:'検索Vol・KD・クエリタイプを踏まえ先行制作10本分のKWを確定。長尾KW優先（月間Vol 100〜1,000のミドルKW）。',prio:'最高',dep:'A-3-2',days:2},
+    {id:'A-3-4',mid:'SERPs・KW調査',task:'【1stParty】0Party診断コンテンツの設問設計（業種別）',bg:'3〜5問で悩み・予算・希望時期を収集できる最小設問セット。0Partyデータが1st Partyデータの解釈精度を格段に上げる。LeadPlusOneのCRMセグメント精度に直結する最重要設計項目。',prio:'高',dep:'A-3-3',days:2},
+    {id:'A-4-1',mid:'サイト設計',task:'DBサイトのワイヤーフレーム作成（TOPページ）',bg:'TOP→業種一覧→詳細→診断→LP遷移の全体フローをFigmaで設計。PC/SP両レイアウト。',prio:'最高',dep:'A-3-3',days:3},
+    {id:'A-4-2',mid:'サイト設計',task:'DBサイトのワイヤーフレーム作成（業種別一覧・詳細ページ）',bg:'掲載社一覧ページ（フィルター付き）と詳細ページを設計。FacetWP使用を前提としたUI。',prio:'最高',dep:'A-4-1',days:2},
+    {id:'A-4-3',mid:'サイト設計',task:'診断ページ・診断結果ページのワイヤーフレーム作成',bg:'設問→回答→結果表示→会員登録誘導の流れを設計。結果ページに掲載社レコメンドCTAを設置。',prio:'高',dep:'A-3-4,A-4-2',days:2},
+    {id:'A-5-1',mid:'LP設計・ドメイン方針',task:'顧客ドメインへの自社制作LP設置の可否確認',bg:'顧客サーバー環境・CMS制約・FTP権限の有無が論点。顧客ドメインはSEO資産・1st Partyデータが顧客に残るリスクがある。',prio:'最高',dep:'A-2-3',days:1},
+    {id:'A-5-2',mid:'LP設計・ドメイン方針',task:'【1stParty】LP専用ドメイン vs DBサイトのサブディレクトリの意思決定',bg:'推奨：DBサイトのサブディレクトリ設置。管理一元化とドメインパワー集約が両立。データ主権（1st Partyデータの自社保有）の観点でも自社ドメインが必須。',prio:'最高',dep:'A-5-1',days:1},
+    {id:'A-5-3',mid:'LP設計・ドメイン方針',task:'送客先LPのテンプレート仕様書作成（業種別）',bg:'業種ごとに必要なLP要素（FV・CV導線・料金・口コミ・地図）を定義。A-4-1と並行して実施。',prio:'高',dep:'A-5-2,A-4-1',days:2},
+    {id:'A-6-1',mid:'法務・ポリシー',task:'【1stParty】プライバシーポリシー・利用規約の作成',bg:'1st Partyデータ取得の法的前提。Cookie同意なしに計測タグを動かすと個人情報保護法違反になるリスク。YMYL領域では特に厳格な同意フローが必要。弁護士または法務サービスで確認。',prio:'最高',dep:'A-2-3',days:2},
+    {id:'A-6-2',mid:'法務・ポリシー',task:'【1stParty】Cookie同意バナーの実装',bg:'GDPR・電気通信事業法対応のCookie同意バナーを全ページに設置。ユーザーが拒否した場合の計測除外ロジックも実装する。ssGTM連携を前提とした設計に。1st Party取得の入口となる法的インフラ。',prio:'最高',dep:'A-6-1',days:1},
+  ]},
+  { cat:'B｜コンテンツ', color:'#1E5FA8', tasks:[
+    {id:'B-1-1',mid:'制作体制',task:'コンテンツ制作体制の決定（人 vs AI vs ハイブリッド）',bg:'YMYL領域（クリニック）は「ディレクター＋外注ライター＋AI薬機法チェック」のハイブリッドを推奨。建設・葬祭はAI生成＋社内編集でコスト削減可能。',prio:'最高',dep:'A-3-3',days:1},
+    {id:'B-1-2',mid:'制作体制',task:'外注ライターの選定・契約（YMYL対応可）',bg:'医療・葬祭・建設に知見のあるYMYL対応ライターをクラウドワークス等で選定。記事単価1.5〜3万円が相場。',prio:'高',dep:'B-1-1',days:3},
+    {id:'B-1-3',mid:'制作体制',task:'コンテンツ制作マニュアル・テンプレート作成',bg:'ライター（人・AI問わず）が一定品質で記事を書けるよう構成テンプレ・禁止表現リスト・データソースをマニュアル化。LeadPlusOneの記事校正機能と連携。',prio:'高',dep:'B-1-1',days:2},
+    {id:'B-2-1',mid:'薬機法チェック',task:'【1stParty】外部薬機法コンサルへのチェック依頼（初回テンプレ作成）',bg:'クリニック向けコンテンツ・LPの禁止表現リストとチェックリストを外部コンサルに作成依頼。費用目安：10〜20万円。YMYL領域では1st Partyデータ取得フォームの文言も法務チェックが必要。',prio:'最高',dep:'B-1-3',days:5},
+    {id:'B-2-2',mid:'薬機法チェック',task:'LeadPlusOne記事校正機能の薬機法特化プロンプト設計',bg:'既存「記事の校正」機能に薬機法・医療広告GL観点のチェックプロンプトを追加。「効果確実」「No.1」「治る」等を検出。1st Partyデータ取得フォームの文言チェックにも活用。',prio:'高',dep:'B-2-1',days:3},
+    {id:'B-3-1',mid:'先行コンテンツ',task:'業種別先行コンテンツの本数・KW確定',bg:'クリニック3本・冠婚葬祭3本・建設水道4本の計10本。SEOインデックス化を早めるため公開前から制作開始。',prio:'高',dep:'A-3-3,B-1-1',days:1},
+    {id:'B-3-2',mid:'先行コンテンツ',task:'記事構成案の作成（10本分）',bg:'H1/H2/H3の構成案を作成。H3の掲載社パートはプレースホルダーとして先に設計。0Party診断CTAを各記事に組み込む位置も設計する。Claudeを活用してスピードアップ可。',prio:'高',dep:'B-3-1',days:3},
+    {id:'B-3-3',mid:'先行コンテンツ',task:'記事本文のライティング・編集・CMS入稿（10本）',bg:'薬機法チェック（B-2-1）完了後に最終編集してCMS入稿。1本あたり3,000字以上。0Party診断コンテンツへの誘導CTAを各記事末尾に設置。',prio:'高',dep:'B-3-2,B-2-1,C-2-1',days:10},
+    {id:'B-3-4',mid:'先行コンテンツ',task:'内部リンク設計・CTA配置の確認',bg:'各記事の内部リンクとCTAボタンの配置を確認。診断コンテンツ（0Party取得）・会員登録（1st Party取得）への誘導が抜けていないかをチェック。',prio:'高',dep:'B-3-3',days:1},
+  ]},
+  { cat:'C｜掲載社獲得', color:'#0D9488', tasks:[
+    {id:'C-1-1',mid:'協力企業策定',task:'テストマーケ協力企業の選定基準策定',bg:'「広告運用受注済み」「デジタルに前向き」「業種の多様性（3業種カバー）」を基準として明文化。',prio:'高',dep:'A-5-3',days:1},
+    {id:'C-1-2',mid:'協力企業策定',task:'テストマーケ協力企業3〜5社のリストアップ',bg:'長田広告の既存顧客リストから選定基準に合う企業を3〜5社抽出。業種の多様性（クリニック・冠婚葬祭・建設各1社以上）を確保。',prio:'最高',dep:'C-1-1',days:2},
+    {id:'C-1-3',mid:'協力企業策定',task:'テストマーケ提案・2択オファーの実施（無償 or 成果報酬）',bg:'「無償モニター」「成果報酬型」の2択で提案。リスクゼロの設計で合意率を最大化する。',prio:'最高',dep:'C-1-2',days:5},
+    {id:'C-2-1',mid:'監修許可・H3',task:'H3監修パートの許可取得と情報ヒアリングシートの準備',bg:'実績・症例・料金・口コミ・顔写真・資格の提供許可と監修クレジット表記への同意を取る。E-E-A-T向上の核心。',prio:'高',dep:'C-1-3',days:1},
+    {id:'C-2-2',mid:'監修許可・H3',task:'掲載社からの情報回収・H3パートへの入稿と最終確認',bg:'収集した情報をH3監修パートに入稿。監修者クレジット（名前・資格・院名）を明示し掲載社の最終確認を得る。',prio:'高',dep:'C-2-1,B-3-2',days:5},
+    {id:'C-3-1',mid:'被リンク獲得',task:'被リンク候補企業のドメインパワー（DR値）調査',bg:'相手先サイトのDR値（ahrefs）を調査。DR30未満はSEO効果が低くスパム判定リスクもあるため選別が必要。',prio:'高',dep:'C-1-3',days:2},
+    {id:'C-3-2',mid:'被リンク獲得',task:'被リンク設置テンプレート（CTA文言・バナー）の作成と依頼',bg:'掲載社のサイトに設置するCTAボタンを統一テンプレ化。DR30以上に依頼し、GA4またはahrefsで設置確認。コンテンツ公開後の後工程。',prio:'中',dep:'C-3-1,B-3-3,C-2-2',days:4},
+  ]},
+  { cat:'D｜収益・計測設計', color:'#534AB7', tasks:[
+    {id:'D-1-1',mid:'成果報酬設計',task:'業種別平均客単価・相場単価の調査',bg:'クリニック（初診2〜10万円）・冠婚葬祭（150〜200万円）・建設水道（5〜50万円）の相場を調査し成果報酬設定の根拠にする。',prio:'高',dep:'A-1-2',days:2},
+    {id:'D-1-2',mid:'成果報酬設計',task:'成果報酬の単価設計・成果定義の確定',bg:'初期は業種一律（クリニック3,000〜5,000円/件、冠婚葬祭10,000円/件）でシンプルに運用。成果定義：フォーム送信 or 電話着信 or 来院確認（業種ごとに設定）。',prio:'高',dep:'D-1-1',days:2},
+    {id:'D-1-3',mid:'成果報酬設計',task:'成果報酬契約書・掲載規約の作成',bg:'成果の定義・不正送客の除外条件・支払いサイクルを明文化。計測リンク経由のデータを成果基準とする条項を必ず入れる。弁護士チェック推奨（5〜10万円）。',prio:'高',dep:'D-1-2',days:3},
+    {id:'D-2-1',mid:'計測リンク設計',task:'UTMパラメータ命名規則の設計',bg:'utm_source/medium/campaign/contentの命名規則を社内で統一。スプレッドシートで計測リンク生成表を作成し全員で共有。1st Partyデータとの紐付けにも使用。',prio:'高',dep:'E-1-1',days:1},
+    {id:'D-2-2',mid:'計測リンク設計',task:'計測リンク生成ツールの内製設計',bg:'LP内に埋め込む計測リンクを生成するツールを設計。将来的にLeadPlusOneへの組み込みを見据えた要件定義も含める。アドアフィ展開の技術基盤になる。',prio:'高',dep:'D-2-1',days:2},
+    {id:'D-2-3',mid:'計測リンク設計',task:'計測リンクの動作テスト（GA4・LeadPlusOne連携確認）',bg:'計測リンク経由でLP→CVした場合にGA4とLeadPlusOneの両方にデータが正しく到達するか確認。ssGTM経由の挙動もテスト。',prio:'高',dep:'D-2-2,E-1-3',days:2},
+  ]},
+  { cat:'E｜計測環境', color:'#166534', tasks:[
+    {id:'E-1-1',mid:'ssGTM・タグ設置',task:'【1stParty】ssGTM環境の構築（Cloudflare Workers or GCP）',bg:'iOS等Cookie制限環境でも1st Partyデータが落ちないよう、ssGTMをCloudflare Workers上に構築。1st Partyデータ取得の技術的インフラ。サイト公開前に必ず完了。',prio:'最高',dep:'A-6-2',days:3},
+    {id:'E-1-2',mid:'ssGTM・タグ設置',task:'【1stParty】IM-UIDタグの全ページ設置とデータ確認',bg:'ssGTM経由でIM-UIDタグを全ページに設置。推定ID（匿名ユーザー）の取得を開始。iOSでも機能することがYMYL領域では特に重要。テスト環境で確認後に本番展開。',prio:'最高',dep:'E-1-1',days:1},
+    {id:'E-1-3',mid:'ssGTM・タグ設置',task:'GA4コンバージョンイベントの設定（全CV地点）',bg:'問い合わせフォーム・電話・予約完了・診断フォーム送信・会員登録完了をGA4のコンバージョンイベントとして設定。リスティング広告のスマートビディングに必須。公開と同時に完了。',prio:'最高',dep:'E-1-1',days:1},
+    {id:'E-1-4',mid:'ssGTM・タグ設置',task:'Meta広告CAPIの設定（Cookie規制対応）',bg:'Meta広告のConversions APIをssGTM経由で設定。Cookie制限下でのCV計測精度を強化。LP→フォーム送信イベントをCAPI経由でMetaに送信し1st Partyシグナルとして活用。',prio:'高',dep:'E-1-1',days:2},
+    {id:'E-2-1',mid:'LINE連携',task:'【1stParty】LINE連携方式の選定（内製API vs Lステップ等）',bg:'LINE友達追加イベントをLeadPlusOneに連携することで1st Partyデータの一部として取り込める。内製（Messaging API）：工数大・自由度高 / Lステップ等：ノーコード・月額コスト発生。',prio:'高',dep:'A-6-1',days:2},
+    {id:'E-2-2',mid:'LINE連携',task:'LINE友達追加ボタンのLP内設置とトラッキング設定',bg:'各掲載社LPのCVエリアに「LINEで問い合わせ」ボタンを設置。友達追加イベントをGA4とLeadPlusOneの両方に連携し1st Partyデータとして格納。',prio:'高',dep:'E-2-1,A-5-3',days:2},
+    {id:'E-3-1',mid:'LeadPlusOne連携',task:'【1stParty】LeadPlusOne連携の要件定義（データ設計）',bg:'①IM-UID行動ログ（推定ID）②0Party診断回答（意図データ）③GA4コンバージョン（行動確定）④LINE友達追加（確定ID）⑤会員登録メールアドレス（確定ID）の5種のデータ構造とカスタムフィールドへの格納方法を設計する。これが全1st Partyデータ戦略の統合地点。',prio:'最高',dep:'E-1-3,E-2-2',days:2},
+    {id:'E-3-2',mid:'LeadPlusOne連携',task:'LeadPlusOne連携の実装・テスト',bg:'要件定義を基にAPI連携を実装。0Party診断回答がLeadPlusOneのカスタムフィールドに格納されるか、LINEがセグメントに反映されるかをステージング環境で確認後に本番展開。',prio:'高',dep:'E-3-1',days:5},
+  ]},
+  { cat:'F｜アドアフィ展開', color:'#9F3412', tasks:[
+    {id:'F-1-1',mid:'アドアフィ設計',task:'LP内アドアフィ用計測リンクの設計方針確定',bg:'LP内に内製計測リンクを仕込んでアドアフィ運用する方針を確定。外部ASP手数料（10〜20%）を削減しCVRデータと1st Partyデータを自社蓄積。Google広告はssGTM経由でリダイレクトを非表示に。Phase 2（オーガニック月1万PV超）以降のタイミングで実施。',prio:'高',dep:'D-2-2',days:1},
+    {id:'F-1-2',mid:'アドアフィ設計',task:'掲載社との計測リンク利用・報酬支払いの合意',bg:'「リードプラスが計測するデータを成果の基準とする」という条項を契約書（D-1-3）に明記し掲載社の合意を得る。1st Partyデータ（計測リンク経由）の利用権も明示する。',prio:'高',dep:'D-1-3,F-1-1',days:2},
+    {id:'F-1-3',mid:'アドアフィ設計',task:'リスティング広告アカウント構造設計（業種×エリア×施術）',bg:'除外KWリスト・マッチタイプ設計・LP品質スコア改善計画を含める。薬機法チェックが完了したLPのみ広告配信対象。1st Partyの確定IDからLookalike配信を設計。',prio:'中',dep:'F-1-2,B-2-1',days:3},
+    {id:'F-1-4',mid:'アドアフィ設計',task:'広告クリエイティブの薬機法・Googleポリシーチェック',bg:'広告文・LP表現がGoogleの医療広告ポリシーと薬機法の両方に適合しているかを確認。LeadPlusOne校正AI（B-2-2）で一次チェック後に人間が最終確認。審査落ちリスクを事前に排除。',prio:'高',dep:'F-1-3,B-2-2',days:2},
+  ]},
 ];
 
-// ── WBS描画 ────────────────────────────────────────
-const PRIO_STYLE = {
-  "最高": {bg:"#FECACA",color:"#991B1B"},
-  "高":   {bg:"#FED7AA",color:"#92400E"},
-  "中":   {bg:"#D1FAE5",color:"#065F46"},
-};
-
 function renderWBS() {
-  const container = document.getElementById('wbs-content');
+  const c = document.getElementById('wbs-content');
+  if (!c) return;
   let html = '';
-  WBS_DATA.forEach(section => {
-    html += `<div class="wbs-section">
-      <div class="wbs-cat-header" style="background:${section.color}">
+  WBS_DATA.forEach(sec => {
+    html += `<div class="wbs-sec">
+      <div class="wbs-cat-hd" style="background:${sec.color}">
         <div>ID</div><div>中項目</div><div>タスク名 / 背景・目的</div>
         <div style="text-align:center">優先度</div>
         <div style="text-align:center">依存</div>
-        <div style="text-align:center">目安日数</div>
+        <div style="text-align:center">日数</div>
       </div>`;
-    section.tasks.forEach(t => {
-      const ps = PRIO_STYLE[t.prio] || PRIO_STYLE["中"];
-      const hasDep = t.dep !== "-";
-      const depBg = hasDep ? '#FEF9C3' : '#FFFFFF';
-      html += `<div class="wbs-row" style="border-left:3px solid ${section.color}">
-        <div class="wbs-id">${t.id}</div>
-        <div class="wbs-mid">${t.mid}</div>
+    sec.tasks.forEach(t => {
+      const ps = PRIO_S[t.prio]||PRIO_S['中'];
+      const hasDep = t.dep!=='-';
+      const is1st = FIRST_PARTY_TASKS.includes(t.id);
+      html += `<div class="wbs-row${is1st?' highlight-1st':''}" style="border-left:3px solid ${is1st?'#3730A3':sec.color}">
+        <div class="wid">${t.id}</div>
+        <div class="wmid">${t.mid}</div>
         <div>
-          <div class="wbs-task">${t.task}</div>
-          <div class="wbs-bg">${t.bg}</div>
+          <div class="wtask">${t.task}</div>
+          <div class="wbg">${t.bg}</div>
         </div>
-        <div style="text-align:center">
-          <span class="prio-badge" style="background:${ps.bg};color:${ps.color}">${t.prio}</span>
+        <div style="text-align:center"><span class="pb" style="background:${ps.bg};color:${ps.color}">${t.prio}</span></div>
+        <div style="text-align:center;background:${hasDep?'#FEF3C7':'#fff'}">
+          ${hasDep?`<span class="dep-tag">${t.dep}</span>`:'<span style="color:#9CA3AF;font-size:9px">-</span>'}
         </div>
-        <div style="text-align:center;background:${depBg}">
-          ${hasDep ? `<span class="dep-tag">${t.dep}</span>` : '<span style="color:#9CA3AF;font-size:10px">-</span>'}
-        </div>
-        <div class="days-badge" style="text-align:center">${t.days}日</div>
+        <div style="color:var(--gray);font-size:9.5px;text-align:center">${t.days}日</div>
       </div>`;
     });
-    html += `</div>`;
+    html += '</div>';
   });
-  container.innerHTML = html;
+  c.innerHTML = html;
 }
-renderWBS();
+
+/* ── 初期化 ── */
+document.addEventListener('DOMContentLoaded', () => {
+  renderWBS();
+  COMMENT_TABS.forEach(t => renderCommentPanel(t.id));
+});
 </script>
 </body>
 </html>
